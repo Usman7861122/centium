@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type SyntheticEvent } from "react";
 
 interface Props { reasons: readonly string[]; privacy: string }
 
@@ -12,7 +12,7 @@ const label = "mb-1.5 block text-[12px] font-medium uppercase tracking-[0.2em] t
 export default function ContactForm({ reasons, privacy }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);

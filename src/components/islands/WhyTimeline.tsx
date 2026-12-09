@@ -1,8 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
+import type { ReactElement } from "react";
 
 type Point = { icon: string; tag: string; title: string; text: string };
 
-const icons: Record<string, JSX.Element> = {
+const icons: Record<string, ReactElement> = {
   shield: (
     <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3zm-3 9l2 2 4-4" />
   ),
