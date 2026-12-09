@@ -238,7 +238,7 @@ export default function HeroDots() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={`pointer-events-none absolute -right-[55vh] top-1/2 h-[118vh] w-[118vh] max-w-none -translate-y-1/2 transition-opacity duration-[2400ms] ease-out [mask-image:linear-gradient(to_left,#000_35%,transparent_80%)] lg:-right-[12vh] lg:h-[104vh] lg:w-[104vh] lg:[mask-image:linear-gradient(to_left,#000_45%,transparent_88%)] ${
+      className={`pointer-events-none absolute left-1/2 top-[34%] h-[112vw] w-[112vw] max-w-none -translate-x-1/2 -translate-y-1/2 transition-opacity duration-[2400ms] ease-out [mask-image:radial-gradient(circle,#000_52%,transparent_74%)] sm:left-auto sm:right-[-55vh] sm:top-1/2 sm:h-[118vh] sm:w-[118vh] sm:translate-x-0 sm:[mask-image:linear-gradient(to_left,#000_35%,transparent_80%)] lg:-right-[12vh] lg:h-[104vh] lg:w-[104vh] lg:[mask-image:linear-gradient(to_left,#000_45%,transparent_88%)] ${
         ready ? "opacity-100" : "opacity-0"
       }`}
     />

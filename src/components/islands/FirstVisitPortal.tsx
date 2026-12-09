@@ -8,6 +8,14 @@ const FAMILY = '"Montserrat", Arial, sans-serif';
 /** A big word on ivory. Scroll, and the camera moves through a letter into the next scene. */
 export default function FirstVisitPortal() {
   const [face, setFace] = useState<string | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const on = () => setNarrow(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   // The portal measures the letters once, so wait until the font is ready (or give up after 1.6s).
   useEffect(() => {
@@ -50,6 +58,7 @@ export default function FirstVisitPortal() {
         [data-fv-cta]:hover{background:transparent;color:#fff;box-shadow:0 0 0 4px rgba(217,178,90,.18);}
         [data-fv-cta]:focus-visible{outline:2px solid #fff;outline-offset:4px;}
         @container(min-width:900px){[data-fv-copy]{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:5rem;}}
+        @container(max-width:767px){[data-first-visit] [data-gp-content]{padding:5.5rem 1.25rem 1.5rem;}[data-fv-copy]{gap:1.4rem;}[data-fv-kicker]{margin-bottom:.8rem;}[data-fv-copy] h2{font-size:2rem;}[data-fv-lead]{display:none;}[data-fv-copy] h2{margin-bottom:1.1rem;}[data-fv-cta]{padding:.85rem 1.6rem;}[data-fv-steps]{gap:.65rem;}[data-fv-steps]::before{display:none;}[data-fv-step]{gap:.9rem;padding:.9rem 1rem;}[data-fv-step] h3{font-size:1.1rem;}[data-fv-step] p{margin-top:.3rem;font-size:.9rem;line-height:1.5;}[data-fv-no]{width:1.9rem;height:1.9rem;font-size:.75rem;}}
         @container(max-height:700px){[data-fv-step]{padding:1rem 1.4rem 1rem 1.1rem;}[data-fv-step] p{font-size:.95rem;}[data-fv-lead]{margin:1rem 0 1.5rem;}}
       `}</style>
 
@@ -58,7 +67,7 @@ export default function FirstVisitPortal() {
           word={fv.word}
           fontFamily={face}
           fontWeight={800}
-          scrollLength={1.4}
+          scrollLength={narrow ? 1 : 1.4}
           interactive
           enterLabel={fv.enterLabel}
           style={{ "--gp-paper": "#faf8f3", "--gp-ink": "#184851", "--gp-field": "#184851", "--gp-foreground": "#ffffff", fontFamily: "Montserrat, Arial, sans-serif" }}
