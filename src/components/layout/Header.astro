@@ -1,0 +1,24 @@
+---
+import SiteHeader from "../islands/Header";
+import { navLinks, cta, megaTitles } from "../../data/nav";
+import { serviceGroups, servicesCta } from "../../data/services";
+
+interface Props {
+  /** true when the page starts with a dark hero image (white logo + text at the top) */
+  overHero?: boolean;
+}
+const { overHero = false } = Astro.props;
+
+// Services menu: same groups and order as the services data. Items still to be confirmed are left out.
+const groups = serviceGroups.map((g) => ({
+  id: g.id,
+  title: megaTitles[g.id] ?? g.title,
+  intro: g.intro,
+  flagship: !!g.flagship,
+  items: g.items
+    .filter((i) => !i.confirm)
+    .map((i) => ({ href: `/services/${i.slug}`, title: megaTitles[i.slug] ?? i.title })),
+}));
+---
+
+<SiteHeader client:load links={navLinks} cta={cta} overHero={overHero} currentPath={Astro.url.pathname} groups={groups} servicesCta={servicesCta} />

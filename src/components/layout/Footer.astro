@@ -1,0 +1,104 @@
+---
+import { site } from "../../data/site";
+import { navLinks, cta } from "../../data/nav";
+import { serviceGroups } from "../../data/services";
+import { contact } from "../../data/contact";
+
+const year = new Date().getFullYear();
+const phone = contact.details.find((d) => d.icon === "phone")!;
+const mail = contact.details.find((d) => d.icon === "mail")!;
+const place = contact.details.find((d) => d.icon === "pin")!;
+const shortTitles: Record<string, string> = {
+  interventional: "Interventional Psychiatry",
+  "child-adolescent": "Child & Adolescent",
+  adult: "Adult Care",
+  access: "Care & Access",
+};
+const colTitle = "text-[12px] font-medium uppercase tracking-[0.28em] text-gold";
+const link = "inline-block py-1 text-[15px] text-white/75 transition-all duration-300 hover:translate-x-1 hover:text-gold";
+---
+
+<footer class="relative overflow-hidden bg-[linear-gradient(180deg,#184851_0%,#123a42_100%)] text-white">
+  <div class="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(217,178,90,0.7),transparent)]"></div>
+  <div class="pointer-events-none absolute -right-24 top-0 h-[360px] w-[360px] rounded-full bg-gold/[0.07] blur-3xl"></div>
+
+  <div class="relative mx-auto max-w-[1400px] px-6 pb-8 pt-16 lg:px-12 lg:pt-20">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <!-- Brand -->
+      <div class="lg:col-span-4">
+        <a href="/" aria-label={`${site.name} home`} class="inline-block">
+          <img src="/logo/logo-horizontal-on-dark.svg" alt={site.name} class="h-10 w-auto" loading="lazy" />
+        </a>
+        <p class="mt-6 max-w-[32ch] text-[16px] leading-relaxed text-white/70">
+          Calm, personal psychiatric care in San Francisco.
+        </p>
+        <a
+          href={cta.href}
+          class="btn-glow mt-8 inline-flex items-center gap-4 border border-white/50 px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.22em] text-white transition-colors duration-500 hover:bg-white/10"
+        >
+          {cta.label}
+        </a>
+      </div>
+
+      <!-- Services -->
+      <nav aria-label="Services" class="lg:col-span-2 lg:col-start-5">
+        <h3 class={colTitle}>Services</h3>
+        <ul class="mt-4">
+          {serviceGroups.map((g) => (
+            <li><a href={`/services#${g.id}`} class={link}>{shortTitles[g.id] ?? g.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Practice -->
+      <nav aria-label="Practice" class="lg:col-span-2 lg:col-start-7">
+        <h3 class={colTitle}>Practice</h3>
+        <ul class="mt-4">
+          {navLinks.filter((l) => l.href !== "/services").map((l) => (
+            <li><a href={l.href} class={link}>{l.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- Visit -->
+      <div class="lg:col-span-4 lg:col-start-9">
+        <h3 class={colTitle}>Visit</h3>
+        <ul class="mt-4 space-y-1 text-[15px] text-white/75">
+          <li class="py-1">{place.value}</li>
+          <li><a href={phone.href} class={link}>{phone.value}</a></li>
+          <li><a href={mail.href} class={`${link}`}>{mail.value}</a></li>
+          <li class="py-1 text-white/55">{contact.hoursSummary}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="mt-14 flex flex-col gap-5 border-t border-white/12 pt-6 text-[13px] text-white/60 lg:mt-16 lg:flex-row lg:items-center lg:justify-between">
+      <p>&copy; {year} {site.name}. All rights reserved.</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a href="/privacy" class="transition-colors hover:text-gold">Privacy</a></li>
+        <li><a href="/terms" class="transition-colors hover:text-gold">Terms</a></li>
+        <li><a href="/accessibility" class="transition-colors hover:text-gold">Accessibility</a></li>
+      </ul>
+      <p class="flex items-center gap-3">
+        <span>In an emergency, call 911 or 988.</span>
+        <a
+          href="#top"
+          data-top
+          aria-label="Back to top"
+          class="grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-white/25 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-[#184851]"
+        >
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelector("[data-top]")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+</script>

@@ -1,0 +1,80 @@
+---
+import FadeIn from "../islands/FadeIn";
+import { doctor } from "../../data/doctor";
+---
+
+<!-- One screen on desktop. Photo and text share the same top and bottom edges. -->
+<section id="about" class="relative overflow-x-clip bg-gradient-to-b from-ivory via-ivory to-[#eef2ee] py-24 lg:flex lg:min-h-svh lg:items-center lg:py-0 lg:pt-20">
+  <div class="relative mx-auto grid w-full max-w-[1400px] gap-16 px-6 lg:h-[min(calc(100svh-8rem),800px)] lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:px-12">
+    <!-- Photo -->
+    <div class="lg:col-span-6 lg:h-full">
+      <FadeIn client:visible y={24}>
+        <div class="group/photo relative mx-auto h-full max-w-[460px] lg:mx-0 lg:max-w-none lg:h-[min(calc(100svh-8rem),800px)]">
+          <!-- offset teal panel behind the photo -->
+          <div class="absolute -bottom-5 -left-5 right-5 top-5 rounded-image bg-teal-deep/[0.09] transition-all duration-700 ease-out group-hover/photo:-bottom-7 group-hover/photo:-left-7 group-hover/photo:bg-teal-deep/[0.14]"></div>
+          <div class="relative aspect-[4/5] overflow-hidden rounded-image bg-[#d9e3e1] shadow-[0_30px_60px_-30px_rgba(24,72,81,0.45)] lg:absolute lg:inset-0 lg:aspect-auto">
+            <img
+              src={doctor.photo}
+              alt={doctor.photoAlt}
+              width="1122"
+              height="1402"
+              loading="lazy"
+              class="h-full w-full object-cover object-top mix-blend-multiply transition-transform duration-[1400ms] ease-out group-hover/photo:scale-[1.045]"
+            />
+            <!-- corner brackets, appear on hover -->
+            <span class="pointer-events-none absolute left-5 top-5 h-14 w-14 border-l-2 border-t-2 border-gold opacity-0 transition-all duration-700 ease-out [transform:translate(-14px,-14px)] group-hover/photo:opacity-100 group-hover/photo:[transform:translate(0,0)]"></span>
+            <span class="pointer-events-none absolute bottom-5 right-5 h-14 w-14 border-b-2 border-r-2 border-gold opacity-0 transition-all duration-700 ease-out [transform:translate(14px,14px)] group-hover/photo:opacity-100 group-hover/photo:[transform:translate(0,0)]"></span>
+          </div>
+          <!-- floating badge -->
+          <div class="absolute -left-4 bottom-12 flex items-center gap-3 rounded-2xl border border-white/60 bg-white/80 px-5 py-4 shadow-[0_20px_40px_-20px_rgba(24,72,81,0.5)] backdrop-blur-md transition-all duration-500 group-hover/photo:-translate-y-2 group-hover/photo:shadow-[0_30px_50px_-20px_rgba(24,72,81,0.55)] sm:-left-6 lg:-left-8">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold/70"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold"></span>
+            </span>
+            <div>
+              <p class="font-heading text-[22px] font-light leading-none text-teal-deep">10+ years</p>
+              <p class="mt-1 text-[10px] font-medium uppercase tracking-[0.22em] text-teal-deep/60">of TMS care</p>
+            </div>
+          </div>
+        </div>
+      </FadeIn>
+    </div>
+
+    <!-- Text: three even groups. Top matches photo top, link matches photo bottom. -->
+    <div class="flex flex-col justify-between gap-8 lg:col-span-5 lg:col-start-8 lg:h-full lg:gap-4">
+      <FadeIn client:visible>
+        <p class="eyebrow text-teal-deep">Meet your psychiatrist</p>
+        <h2 class="mt-5 font-heading whitespace-nowrap text-[max(2.25rem,min(3.5vw,6.5svh))] font-light leading-[1.06] tracking-[-0.015em] text-ink">
+          {doctor.name}
+        </h2>
+        <p class="mt-4 text-[11px] font-medium uppercase tracking-[0.1em] text-teal-deep">{doctor.role}</p>
+      </FadeIn>
+
+      <FadeIn client:visible delay={0.08}>
+        <p class="max-w-[48ch] border-l-2 border-gold pl-6 font-heading text-[max(1.15rem,min(1.55vw,2.7svh))] font-light leading-[1.55] text-ink/85">
+          {doctor.intro}
+        </p>
+        <p class="mt-5 max-w-[48ch] text-[16px] [@media(max-height:780px)]:hidden leading-[1.75] text-ink/70">{doctor.more}</p>
+      </FadeIn>
+
+      <FadeIn client:visible delay={0.16}>
+        <dl>
+          {doctor.credentials.map((c) => (
+            <div class="group/row relative flex items-baseline justify-between gap-6 border-t border-teal-deep/15 py-3.5 transition-all duration-500 last:border-b hover:border-gold/60 hover:bg-white/60 hover:px-4">
+              <span class="absolute inset-y-0 left-0 w-[2px] origin-center scale-y-0 bg-gold transition-transform duration-500 group-hover/row:scale-y-100"></span>
+              <dt class="text-[11px] font-medium uppercase tracking-[0.22em] text-teal-deep/70 transition-all duration-500 group-hover/row:tracking-[0.3em] group-hover/row:text-teal-deep">{c.label}</dt>
+              <dd class="text-right text-[16px] text-ink transition-transform duration-500 group-hover/row:-translate-x-0.5">{c.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a
+          href={doctor.cta.href}
+          class="group mt-6 inline-flex items-center gap-4 text-[12px] font-medium uppercase tracking-[0.22em] text-teal-deep"
+        >
+          <span>{doctor.cta.label}</span>
+          <span class="block h-px w-12 bg-teal-deep/50 transition-all duration-500 group-hover:w-20 group-hover:bg-gold"></span>
+        </a>
+      </FadeIn>
+    </div>
+  </div>
+</section>

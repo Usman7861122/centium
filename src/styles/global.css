@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Licensed logo font. Files go in public/fonts/galano/ (see README there) */
+@font-face {
+  font-family: "Galano Grotesque";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/galano/GalanoGrotesque-Light.woff2") format("woff2"),
+       url("/fonts/galano/GalanoGrotesque-Light.woff") format("woff"),
+       url("/fonts/galano/GalanoGrotesque-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Galano Grotesque";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/galano/GalanoGrotesque-Regular.woff2") format("woff2"),
+       url("/fonts/galano/GalanoGrotesque-Regular.woff") format("woff"),
+       url("/fonts/galano/GalanoGrotesque-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Galano Grotesque";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/galano/GalanoGrotesque-Medium.woff2") format("woff2"),
+       url("/fonts/galano/GalanoGrotesque-Medium.woff") format("woff"),
+       url("/fonts/galano/GalanoGrotesque-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Galano Grotesque";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/galano/GalanoGrotesque-SemiBold.woff2") format("woff2"),
+       url("/fonts/galano/GalanoGrotesque-SemiBold.woff") format("woff"),
+       url("/fonts/galano/GalanoGrotesque-SemiBold.otf") format("opentype");
+}
+
+/* Backup font: Montserrat, the closest free match to the Centium Health logo letters */
+@theme {
+  --font-heading: "Galano Grotesque", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Galano Grotesque", "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand colors (taken from the Centium Health logo files) */
+  --color-teal-deep: #00525c;
+  --color-brand-dark: #184851;  /* dark background from the logo file (teal) */   /* main brand color: logo text and outer dots */
+  --color-teal-soft: #4a9296;   /* right side dots */
+  --color-sage: #9ca473;        /* middle ring dots */
+  --color-gold: #d9b25a;        /* center dot, the "You." in the tagline */
+  --color-gold-bright: #e4b804; /* gold logo background version */
+  --color-green-brand: #006834; /* green logo background version */
+  --color-gray-tagline: #989898;
+
+  /* Design rule: images always have slightly rounded corners, never sharp */
+  --radius-image: 0.875rem;
+
+  /* Page colors */
+  --color-ivory: #faf8f3;       /* warm white page background */
+  --color-ink: #12353a;         /* dark text (deep teal, almost black) */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Very slow turn for the logo dots */
+.spin-slow {
+  animation: spin-slow 160s linear infinite;
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow { animation: none; }
+}
+
+/* Appointment buttons: slightly rounded edge + a gold light that travels around the border */
+@property --glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.btn-glow {
+  position: relative;
+  isolation: isolate;
+  border-radius: 0.5rem;
+}
+.btn-glow::before,
+.btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: calc(0.5rem + 2px);
+  padding: 2px;
+  background: conic-gradient(
+    from var(--glow-angle),
+    transparent 0 62%,
+    rgb(217 178 90 / 0.15) 72%,
+    var(--color-gold-bright) 92%,
+    #fff3c4 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: glow-spin 3.2s linear infinite;
+  pointer-events: none;
+}
+.btn-glow::after {
+  filter: blur(7px);
+  padding: 4px;
+  inset: -4px;
+  opacity: 0.9;
+}
+@keyframes glow-spin {
+  to { --glow-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow::before,
+  .btn-glow::after { animation: none; --glow-angle: 200deg; }
+}
+
+/* Slow drifting light for dark sections */
+.drift { animation: drift 16s ease-in-out infinite alternate; }
+.drift-slow { animation: drift 22s ease-in-out infinite alternate-reverse; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(60px, 40px, 0) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drift, .drift-slow { animation: none; }
+}
+
+.spin-node { animation: spin-slow 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin-node { animation: none; } }
+
+/* Section label: larger, with a short line in front */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Header logo icon: slow clockwise turn */
+.spin-logo { animation: spin-slow 30s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .spin-logo { animation: none; } }
+
+/* Testimonial carousel progress line */
+@keyframes tc-fill { from { width: 0; } to { width: 100%; } }

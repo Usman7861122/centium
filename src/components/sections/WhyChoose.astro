@@ -1,0 +1,38 @@
+---
+import FadeIn from "../islands/FadeIn";
+import CursorGlow from "../islands/CursorGlow";
+import WhyTimeline from "../islands/WhyTimeline";
+import { why } from "../../data/why";
+---
+
+<!-- Dark section. One screen on desktop. Timeline of reasons. -->
+<section id="why" class="relative overflow-x-clip bg-[#184851] py-24 text-white lg:flex lg:min-h-svh lg:items-center lg:py-0 lg:pt-20">
+  <!-- calm depth: soft teal light, no patterns -->
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_20%_0%,rgba(74,146,150,0.28),transparent_70%),radial-gradient(50%_45%_at_90%_100%,rgba(74,146,150,0.22),transparent_70%)]"></div>
+
+  <div class="drift pointer-events-none absolute -left-24 top-10 h-[420px] w-[420px] rounded-full bg-teal-soft/20 blur-3xl"></div>
+  <div class="drift-slow pointer-events-none absolute -right-20 bottom-0 h-[380px] w-[380px] rounded-full bg-gold/10 blur-3xl"></div>
+
+  <CursorGlow client:load size={260} strength={0.17} />
+
+  <div class="relative mx-auto w-full max-w-[1400px] px-6 lg:px-12">
+    <FadeIn client:visible>
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-8 lg:mb-8">
+        <div>
+          <p class="eyebrow text-gold">{why.eyebrow}</p>
+          <h2 class="mt-4 font-heading text-[max(2rem,min(3.4vw,6.2svh))] font-light leading-[1.08] tracking-[-0.015em] text-white">
+            {why.title}
+          </h2>
+        </div>
+        <a
+          href={why.cta.href}
+          class="btn-glow inline-flex items-center border border-white/50 px-8 py-4 text-[12px] font-medium uppercase tracking-[0.22em] text-white transition-colors duration-500 hover:bg-white/10"
+        >
+          {why.cta.label}
+        </a>
+      </div>
+    </FadeIn>
+
+    <WhyTimeline client:visible points={why.points} />
+  </div>
+</section>

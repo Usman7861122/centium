@@ -1,0 +1,27 @@
+---
+import FadeIn from "../islands/FadeIn";
+import bridge from "../../assets/bridge.jpg";
+---
+
+<!-- Full-screen photo that stays fixed while the page scrolls over it (parallax), with one short line. -->
+<section id="bridge" class="relative flex min-h-svh items-end overflow-hidden bg-[#184851] [clip-path:inset(0)]">
+  <img
+    src={bridge.src}
+    alt="Golden Gate Bridge rising out of low fog, San Francisco"
+    class="absolute inset-0 h-full w-full object-cover object-center lg:fixed lg:h-svh"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="absolute inset-0 bg-gradient-to-t from-[#184851]/85 via-[#184851]/35 to-[#184851]/55"></div>
+
+  <div class="relative mx-auto w-full max-w-[1400px] px-6 pb-24 pt-32 lg:px-12 lg:pb-28">
+    <FadeIn client:visible y={28}>
+      <p class="eyebrow text-gold">San Francisco</p>
+      <blockquote class="mt-8 max-w-[13ch] font-heading text-[max(2.5rem,min(5vw,9svh))] font-light leading-[1.08] tracking-[-0.02em] text-white">
+        Healing begins when someone truly listens.
+      </blockquote>
+    </FadeIn>
+  </div>
+
+  <span class="absolute bottom-0 left-1/2 hidden h-12 w-px -translate-x-1/2 bg-white/50 lg:block" aria-hidden="true"></span>
+</section>

@@ -1,0 +1,38 @@
+---
+import FadeIn from "../islands/FadeIn";
+import TestimonialCarousel from "../islands/TestimonialCarousel";
+import { testimonials as t } from "../../data/testimonials";
+
+---
+
+<!-- One screen on desktop. Photo on the left, one main quote on the right, two short quotes below. -->
+<section id="testimonials" class="relative overflow-hidden bg-[linear-gradient(180deg,#faf8f3_0%,#eef2ee_100%)] py-24 lg:flex lg:min-h-svh lg:items-center lg:py-0 lg:pt-20">
+  <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
+    <div class="grid items-center gap-12 lg:h-[min(calc(100svh-8rem),780px)] lg:grid-cols-12 lg:items-stretch lg:gap-16">
+      <!-- Photo -->
+      <div class="lg:col-span-5 lg:h-full">
+        <FadeIn client:visible>
+          <div class="group/photo relative mx-auto aspect-[4/5] max-w-[440px] lg:mx-0 lg:h-[min(calc(100svh-8rem),780px)] lg:max-w-none lg:aspect-auto lg:w-full">
+            <div class="absolute -bottom-4 -left-4 h-[88%] w-[88%] rounded-image bg-teal-deep/10"></div>
+            <img
+              src={t.photo}
+              alt={t.alt}
+              loading="lazy"
+              class="relative h-full w-full rounded-image object-cover object-[50%_30%] transition-transform duration-[1400ms] ease-out group-hover/photo:scale-[1.02]"
+            />
+            <span class="pointer-events-none absolute left-5 top-5 h-12 w-12 border-l-2 border-t-2 border-gold opacity-0 transition-all duration-700 ease-out [transform:translate(-12px,-12px)] group-hover/photo:opacity-100 group-hover/photo:[transform:translate(0,0)]"></span>
+            <span class="pointer-events-none absolute bottom-5 right-5 h-12 w-12 border-b-2 border-r-2 border-gold opacity-0 transition-all duration-700 ease-out [transform:translate(12px,12px)] group-hover/photo:opacity-100 group-hover/photo:[transform:translate(0,0)]"></span>
+          </div>
+        </FadeIn>
+      </div>
+
+      <!-- Words: the quotes change on their own -->
+      <div class="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
+        <FadeIn client:visible delay={0.1}>
+          <p class="eyebrow mb-8 text-teal-deep">{t.eyebrow}</p>
+          <TestimonialCarousel client:visible items={t.items} note={t.note} />
+        </FadeIn>
+      </div>
+    </div>
+  </div>
+</section>

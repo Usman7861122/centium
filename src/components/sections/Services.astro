@@ -1,0 +1,99 @@
+---
+import FadeIn from "../islands/FadeIn";
+import { serviceGroups } from "../../data/services";
+
+// One photo per group (Shutterstock, Unlimited plan)
+const photos: Record<string, { src: string; alt: string; pos: string }> = {
+  interventional: { src: "/images/services/interventional.jpg", alt: "Calm, bright medical office with a window and a plant", pos: "50% 55%" },
+  "child-adolescent": { src: "/images/services/child-adolescent.jpg", alt: "Mother and teenage daughter standing close", pos: "50% 45%" },
+  adult: { src: "/images/services/adult.jpg", alt: "Woman resting by a sunny window with a warm drink", pos: "58% 52%" },
+  access: { src: "/images/services/access.jpg", alt: "Woman on a video call at home", pos: "72% 30%" },
+};
+
+const shortTitle: Record<string, string> = {
+  interventional: "Interventional Psychiatry",
+  "child-adolescent": "Child & Adolescent",
+  adult: "Adult Care",
+  access: "Care & Access",
+};
+---
+
+<!-- One screen on desktop. Four tall photo tiles, each opens its group. -->
+<section id="services" class="relative overflow-x-clip bg-ivory py-24 lg:flex lg:min-h-svh lg:items-center lg:py-0 lg:pt-20">
+  <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
+    <FadeIn client:visible>
+      <div class="mb-8 flex items-end justify-between gap-8 lg:mb-10">
+        <div>
+          <p class="eyebrow text-teal-deep">Our services</p>
+          <h2 class="mt-4 font-heading text-[max(2rem,min(3.4vw,6.2svh))] font-light leading-[1.08] tracking-[-0.015em] text-ink">
+            Find the right care
+          </h2>
+        </div>
+        <a href="/services" class="group hidden items-center gap-4 text-[12px] font-medium uppercase tracking-[0.22em] text-teal-deep sm:inline-flex">
+          <span>All services</span>
+          <span class="block h-px w-12 bg-teal-deep/50 transition-all duration-500 group-hover:w-20 group-hover:bg-gold"></span>
+        </a>
+      </div>
+    </FadeIn>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {serviceGroups.map((g, i) => {
+        const p = photos[g.id];
+        return (
+          <FadeIn client:visible delay={i * 0.08} y={28}>
+            <div
+              class="group/tile relative block h-[460px] overflow-hidden rounded-image bg-teal-deep shadow-[0_30px_60px_-35px_rgba(24,72,81,0.55)] lg:h-[min(calc(100svh-17rem),620px)]"
+            >
+              <img
+                src={p.src}
+                alt={p.alt}
+                loading="lazy"
+                style={`object-position:${p.pos}`}
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover/tile:scale-[1.06]"
+              />
+              <!-- calm teal veil, deeper at the bottom for text -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#184851]/90 via-[#184851]/25 to-transparent"></div>
+
+              <!-- corner brackets on hover -->
+              <span class="pointer-events-none absolute left-5 top-5 h-12 w-12 border-l-2 border-t-2 border-gold opacity-0 transition-all duration-700 ease-out [transform:translate(-12px,-12px)] group-hover/tile:opacity-100 group-hover/tile:[transform:translate(0,0)]"></span>
+              <span class="pointer-events-none absolute bottom-5 right-5 h-12 w-12 border-b-2 border-r-2 border-gold opacity-0 transition-all duration-700 ease-out [transform:translate(12px,12px)] group-hover/tile:opacity-100 group-hover/tile:[transform:translate(0,0)]"></span>
+
+              {g.flagship && (
+                <span class="absolute left-5 top-5 rounded-md bg-white/85 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.22em] text-teal-deep backdrop-blur-sm transition-opacity duration-500 group-hover/tile:opacity-0">
+                  Specialty
+                </span>
+              )}
+
+              <div class="absolute inset-x-0 bottom-0 p-6 text-white">
+                <h3 class="font-heading text-[min(1.9vw,3.3svh)] font-light leading-[1.15] max-lg:text-[28px]">
+                  <a href={`/services#${g.id}`} class="after:absolute after:inset-0 after:z-0 after:content-['']">{shortTitle[g.id]}</a>
+                </h3>
+                <!-- list slides up on hover -->
+                <div class="grid grid-rows-[0fr] transition-all duration-700 ease-out group-hover/tile:grid-rows-[1fr]">
+                  <ul class="relative z-10 overflow-hidden">
+                    {g.items.filter((s) => !s.confirm).slice(0, 4).map((s) => (
+                      <li class="first:mt-4">
+                        <a
+                          href={`/services/${s.slug}`}
+                          class="group/item relative flex items-center justify-between gap-3 border-t border-white/20 py-2.5 pr-1 text-[13px] leading-snug text-white/85 transition-all duration-300 hover:border-gold/70 hover:bg-white/10 hover:pl-4 hover:text-white focus-visible:pl-4 focus-visible:text-white"
+                        >
+                          <span class="absolute inset-y-1 left-0 w-[2px] origin-center scale-y-0 bg-gold transition-transform duration-300 group-hover/item:scale-y-100 group-focus-visible/item:scale-y-100"></span>
+                          <span>{s.title}</span>
+                          <span class="shrink-0 -translate-x-2 text-gold opacity-0 transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100" aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div class="mt-4 flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white/80">
+                  <span>{g.items.filter((s) => !s.confirm).length} services</span>
+                  <span class="block h-px w-8 bg-white/50 transition-all duration-500 group-hover/tile:w-14 group-hover/tile:bg-gold"></span>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        );
+      })}
+    </div>
+  </div>
+</section>
