@@ -28,10 +28,8 @@ interface MenuGroup {
 function LogoLayer({ src, visible, alt }: { src: string; visible: boolean; alt: string }) {
   return (
     <span aria-hidden={alt ? undefined : true} className={`absolute inset-0 transition-opacity duration-500 ${visible ? "opacity-100" : "opacity-0"}`}>
-      {/* icon: a square window on the left of the logo, rotated */}
-      <span className="spin-logo absolute left-0 top-0 block aspect-square h-full overflow-hidden">
-        <img src={src} alt="" aria-hidden="true" className="h-full w-auto max-w-none" />
-      </span>
+      {/* icon: the left part of the logo, cut out and turned around its own centre */}
+      <img src={src} alt="" aria-hidden="true" className="spin-logo absolute left-0 top-0 h-full w-auto max-w-none [clip-path:inset(0_81.5%_0_0)] [transform-origin:8.83%_50%] [will-change:transform]" />
       {/* word mark: same image with the icon cut away */}
       <img src={src} alt={alt} className="h-full w-auto [clip-path:inset(0_0_0_18.5%)]" />
     </span>
