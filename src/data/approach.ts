@@ -28,16 +28,16 @@ export const approach = {
       {
         title: "Children and teens",
         text: "Care shaped around the young person and their family, led by a doctor with fellowship training in child and adolescent psychiatry.",
-        image: "/images/services/child-adolescent.jpg",
-        alt: "A mother and daughter standing close together",
+        image: "/images/approach-teens.jpg",
+        alt: "A teenage girl listening during a session with her doctor",
         href: "/services#child-adolescent",
         link: "Child and adolescent care",
       },
       {
         title: "Adults",
         text: "Thoughtful evaluations and ongoing care for adults, with time to talk and a plan that suits your daily life.",
-        image: "/images/services/adult.jpg",
-        alt: "A woman resting quietly by a bright window",
+        image: "/images/approach-adults.jpg",
+        alt: "A woman talking with her doctor in a warm, quiet room",
         href: "/services#adult",
         link: "Adult psychiatric care",
       },
@@ -54,6 +54,8 @@ export const approach = {
   firstVisit: {
     eyebrow: "Before you come",
     title: "What to expect at your first visit",
+    image: "/images/services/adult.jpg",
+    alt: "A woman resting quietly by a bright window",
     points: [
       { title: "Time to talk", text: "The first visit is longer than a usual appointment, so you never feel hurried." },
       { title: "Your questions first", text: "Ask anything. We explain what we see and what it means in everyday language." },

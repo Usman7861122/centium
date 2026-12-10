@@ -74,16 +74,37 @@ import { approach as a } from "../data/approach";
 
   <!-- 3. First visit -->
   <section class="bg-ivory py-24 lg:py-32">
-    <div class="mx-auto grid w-full max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-12">
-      <div class="lg:col-span-6">
+    <div class="mx-auto grid w-full max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-12">
+      <div class="lg:col-span-5">
         <FadeIn client:visible>
+          <div class="relative sm:pb-20 lg:pb-0">
+            <div class="aspect-[4/5] overflow-hidden rounded-image">
+              <img src={a.firstVisit.image} alt={a.firstVisit.alt} loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="relative z-10 -mt-14 mx-4 overflow-hidden rounded-image bg-[#184851] p-7 text-white shadow-[0_30px_60px_-25px_rgba(24,72,81,0.6)] sm:absolute sm:bottom-0 sm:mx-0 sm:mt-0 sm:right-[-1.5rem] sm:w-[22rem] lg:bottom-10 lg:right-[-3.5rem]">
+              <div class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gold/15 blur-3xl"></div>
+              <p class="eyebrow text-gold">{a.firstVisit.bring.title}</p>
+              <ul class="relative mt-5 space-y-3.5">
+                {a.firstVisit.bring.items.map((it) => (
+                  <li class="flex gap-3 text-[15px] leading-snug text-white/90">
+                    <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 flex-none text-gold" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <FadeIn client:visible delay={0.1}>
           <p class="eyebrow text-teal-deep">{a.firstVisit.eyebrow}</p>
           <h2 class="mt-5 max-w-[16ch] font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em] text-ink">{a.firstVisit.title}</h2>
         </FadeIn>
         <ul class="mt-10">
           {a.firstVisit.points.map((p) => (
             <li class="group/p grid grid-cols-[auto_1fr] gap-x-6 border-t border-teal-deep/15 py-6 last:border-b">
-              <span class="mt-2 block h-px w-8 bg-gold transition-all duration-500 group-hover/p:w-12"></span>
+              <span class="mt-3 block h-px w-8 bg-gold transition-all duration-500 group-hover/p:w-12"></span>
               <div>
                 <h3 class="font-heading text-[1.4rem] font-light text-ink">{p.title}</h3>
                 <p class="mt-2 max-w-[46ch] text-[16px] leading-relaxed text-ink/70">{p.text}</p>
@@ -91,22 +112,6 @@ import { approach as a } from "../data/approach";
             </li>
           ))}
         </ul>
-      </div>
-      <div class="lg:col-span-5 lg:col-start-8">
-        <FadeIn client:visible delay={0.1}>
-          <div class="relative overflow-hidden rounded-image bg-[#184851] p-9 text-white shadow-[0_30px_60px_-30px_rgba(24,72,81,0.55)] lg:p-11">
-            <div class="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-gold/15 blur-3xl"></div>
-            <p class="eyebrow text-gold">{a.firstVisit.bring.title}</p>
-            <ul class="relative mt-7 space-y-5">
-              {a.firstVisit.bring.items.map((it) => (
-                <li class="flex gap-4 text-[17px] leading-snug text-white/90">
-                  <svg viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 flex-none text-gold" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
-                  <span>{it}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </FadeIn>
       </div>
     </div>
   </section>
