@@ -66,7 +66,7 @@ function makeDots(): Dot[] {
   return dots;
 }
 
-export default function HeroDots() {
+export default function HeroDots({ compact = false }: { compact?: boolean }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
@@ -238,7 +238,11 @@ export default function HeroDots() {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={`pointer-events-none absolute left-1/2 top-[34%] h-[112vw] w-[112vw] max-w-none -translate-x-1/2 -translate-y-1/2 transition-opacity duration-[2400ms] ease-out [mask-image:radial-gradient(circle,#000_52%,transparent_74%)] sm:left-auto sm:right-[-55vh] sm:top-1/2 sm:h-[118vh] sm:w-[118vh] sm:translate-x-0 sm:[mask-image:linear-gradient(to_left,#000_35%,transparent_80%)] lg:-right-[12vh] lg:h-[104vh] lg:w-[104vh] lg:[mask-image:linear-gradient(to_left,#000_45%,transparent_88%)] ${
+      className={`pointer-events-none absolute max-w-none transition-opacity duration-[2400ms] ease-out ${
+        compact
+          ? "right-[-30%] top-1/2 h-[190%] w-auto -translate-y-1/2 aspect-square [mask-image:radial-gradient(circle,#000_50%,transparent_74%)] sm:right-[-6%] sm:h-[210%] sm:[mask-image:linear-gradient(to_left,#000_40%,transparent_85%)]"
+          : "left-1/2 top-[34%] h-[112vw] w-[112vw] -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(circle,#000_52%,transparent_74%)] sm:left-auto sm:right-[-55vh] sm:top-1/2 sm:h-[118vh] sm:w-[118vh] sm:translate-x-0 sm:[mask-image:linear-gradient(to_left,#000_45%,transparent_85%)] lg:-right-[12vh] lg:h-[104vh] lg:w-[104vh] lg:[mask-image:linear-gradient(to_left,#000_45%,transparent_88%)]"
+      } ${
         ready ? "opacity-100" : "opacity-0"
       }`}
     />

@@ -4,6 +4,8 @@ export const about = {
   hero: {
     eyebrow: "About Centium",
     title: "Care that starts with listening",
+    lead: "Care that starts with",
+    words: ["listening", "trust", "you"],
     lede: "Centium Health is a psychiatry practice in San Francisco, led by Dr. Ferhad Ahmad. We help children, teens and adults feel understood and move forward.",
     image: "/images/hero.jpg",
   },
@@ -20,11 +22,16 @@ export const about = {
       "Visits are unhurried and personal. Dr. Ahmad explains his recommendations in plain language, and makes room for your questions before you decide on next steps together.",
     ],
   },
-  facts: [
-    { label: "Certified", value: "Board-certified", text: "Psychiatric care led by a board-certified physician." },
-    { label: "Fellowship", value: "Child and adolescent", text: "Specialist training in the care of young people." },
-    { label: "Experience", value: "10+ years of TMS", text: "A decade of experience with non-drug treatment." },
-  ],
+  credentials: {
+    eyebrow: "Credentials",
+    title: "Training you can rely on",
+    text: "Years of specialist training and hands-on experience, behind every visit.",
+    items: [
+      { icon: "shield", label: "Certified", value: "Board-certified", text: "Psychiatric care led by a board-certified physician." },
+      { icon: "cap", label: "Fellowship", value: "Child and adolescent psychiatry", text: "Specialist training in the care of young people." },
+      { icon: "pulse", label: "Experience", value: "10+ years of TMS", text: "A decade of experience with non-drug treatment." },
+    ],
+  },
   approach: {
     eyebrow: "How we work",
     title: "Four promises we keep",
