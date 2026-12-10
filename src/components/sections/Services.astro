@@ -1,6 +1,7 @@
 ---
 import FadeIn from "../islands/FadeIn";
 import { serviceGroups } from "../../data/services";
+import { serviceHref } from "../../data/nav";
 
 // One photo per group (Shutterstock, Unlimited plan)
 const photos: Record<string, { src: string; alt: string; pos: string }> = {
@@ -74,7 +75,7 @@ const shortTitle: Record<string, string> = {
                     {g.items.filter((s) => !s.confirm).slice(0, 4).map((s) => (
                       <li class="first:mt-4">
                         <a
-                          href={`/services/${s.slug}`}
+                          href={serviceHref(s.slug)}
                           class="group/item relative flex items-center justify-between gap-3 border-t border-white/20 py-2.5 pr-1 text-[13px] leading-snug text-white/85 transition-all duration-300 hover:border-gold/70 hover:bg-white/10 hover:pl-4 hover:text-white focus-visible:pl-4 focus-visible:text-white"
                         >
                           <span class="absolute inset-y-1 left-0 w-[2px] origin-center scale-y-0 bg-gold transition-transform duration-300 group-hover/item:scale-y-100 group-focus-visible/item:scale-y-100"></span>

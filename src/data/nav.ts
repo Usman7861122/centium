@@ -39,3 +39,9 @@ export const megaTitles: Record<string, string> = {
   faq: "Clinical FAQs",
   "crisis-resources": "Emergency and crisis resources",
 };
+
+// Service pages that live at their own address (not under /services/)
+const servicePages: Record<string, string> = {
+  "pediatric-evaluation": "/pediatric-evaluation",
+};
+export const serviceHref = (slug: string) => servicePages[slug] ?? `/services/${slug}`;

@@ -1,6 +1,6 @@
 ---
 import SiteHeader from "../islands/Header";
-import { navLinks, cta, megaTitles } from "../../data/nav";
+import { navLinks, cta, megaTitles, serviceHref } from "../../data/nav";
 import { serviceGroups, servicesCta } from "../../data/services";
 
 interface Props {
@@ -17,7 +17,7 @@ const groups = serviceGroups.map((g) => ({
   flagship: !!g.flagship,
   items: g.items
     .filter((i) => !i.confirm)
-    .map((i) => ({ href: `/services/${i.slug}`, title: megaTitles[i.slug] ?? i.title })),
+    .map((i) => ({ href: serviceHref(i.slug), title: megaTitles[i.slug] ?? i.title })),
 }));
 ---
 
