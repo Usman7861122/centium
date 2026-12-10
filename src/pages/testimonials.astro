@@ -1,0 +1,78 @@
+---
+import PageLayout from "../components/layout/PageLayout.astro";
+import FadeIn from "../components/islands/FadeIn";
+import { testimonials as t } from "../data/testimonials";
+const f = t.page.featured;
+const h2 = "font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em]";
+---
+
+<PageLayout
+  title="Patient testimonials"
+  lead="What patients say about"
+  words={["care", "time", "trust"]}
+  eyebrow="Patient voices"
+  lede="Kind words from adults, parents and teens who have worked with Dr. Ahmad and the team."
+  description="Read what patients and families say about their care at Centium Health in San Francisco."
+  crumbs={[{ label: "Home", href: "/" }, { label: "Testimonials" }]}
+>
+  <!-- Featured -->
+  <section class="bg-ivory py-24 lg:py-32">
+    <div class="mx-auto grid w-full max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-12">
+      <div class="lg:col-span-5">
+        <FadeIn client:visible>
+          <div class="aspect-[4/5] overflow-hidden rounded-image">
+            <img src={t.photo} alt={t.alt} width="1100" height="1375" loading="lazy" class="h-full w-full object-cover object-[50%_30%]" />
+          </div>
+        </FadeIn>
+      </div>
+      <div class="lg:col-span-6 lg:col-start-7">
+        <FadeIn client:visible delay={0.1}>
+          <p class="eyebrow text-teal-deep">In their words</p>
+          <svg viewBox="0 0 48 36" class="mt-8 h-9 w-12 text-gold" fill="currentColor" aria-hidden="true"><path d="M0 36V20C0 8 6 1 18 0v6C12 7 9 10 9 16h9v20H0zm27 0V20C27 8 33 1 45 0v6c-6 1-9 4-9 10h9v20H27z" /></svg>
+          <blockquote class="mt-6 font-heading text-[clamp(1.6rem,1.1rem+1.8vw,2.5rem)] font-light leading-[1.25] tracking-[-0.01em] text-ink">{f.quote}</blockquote>
+          <p class="mt-8 flex items-center gap-4 text-[12px] font-medium uppercase tracking-[0.22em] text-teal-deep">
+            <span class="block h-px w-10 bg-gold"></span>{f.name}<span class="text-ink/50">{f.detail}</span>
+          </p>
+        </FadeIn>
+      </div>
+    </div>
+  </section>
+
+  <!-- All reviews -->
+  <section class="bg-[#eef2ee] py-24 lg:py-32">
+    <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
+      <FadeIn client:visible>
+        <p class="eyebrow text-teal-deep">More voices</p>
+        <h2 class={`mt-5 max-w-[18ch] text-ink ${h2}`}>Care that feels personal</h2>
+      </FadeIn>
+      <div class="mt-14 grid border-l border-t border-teal-deep/15 md:grid-cols-2 lg:grid-cols-4">
+        {t.page.more.map((r) => (
+          <figure class="group/q flex flex-col justify-between border-b border-r border-teal-deep/15 p-8 transition-colors duration-500 hover:bg-white/60 lg:p-9">
+            <div>
+              <span class="inline-block text-[10.5px] font-medium uppercase tracking-[0.24em] text-gold">{r.tag}</span>
+              <blockquote class="mt-5 text-[16.5px] leading-relaxed text-ink/80">“{r.quote}”</blockquote>
+            </div>
+            <figcaption class="mt-8">
+              <span class="block h-px w-8 bg-gold transition-all duration-500 group-hover/q:w-14"></span>
+              <span class="mt-4 block font-heading text-[1.15rem] font-light text-ink">{r.name}</span>
+              <span class="block text-[14px] text-ink/55">{r.detail}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="mt-10 max-w-[70ch] text-[14.5px] leading-relaxed text-ink/55">{t.page.note}</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="relative overflow-hidden bg-[#184851] py-24 text-white lg:py-28">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_80%_0%,rgba(74,146,150,0.3),transparent_70%)]"></div>
+    <div class="relative mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-10 px-6 lg:px-12">
+      <div>
+        <h2 class="max-w-[22ch] font-heading text-[clamp(2rem,1.3rem+2.4vw,3.2rem)] font-light leading-[1.1] tracking-[-0.015em]">Ready to take the first step?</h2>
+        <p class="mt-4 max-w-[44ch] text-[17px] text-white/75">Send us a message. We reply within one working day.</p>
+      </div>
+      <a href="/#contact" class="btn-glow inline-flex items-center rounded-md border border-gold bg-gold px-9 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#184851] transition-colors duration-300 hover:bg-transparent hover:text-white">Request a visit</a>
+    </div>
+  </section>
+</PageLayout>

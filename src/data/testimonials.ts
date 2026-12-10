@@ -11,4 +11,19 @@ export const testimonials = {
     { quote: "Video visits made it simple to get care from home. The team always follows up.", name: "Eleanor P.", detail: "Video visit patient" },
   ],
   note: "Individual experiences vary.",
+  // Page content. SAMPLE WORDS too: replace with real, signed-off reviews before launch.
+  page: {
+    featured: { quote: "I felt heard from the first visit. Dr. Ahmad explained everything in plain words and never rushed me. For the first time, I understood my own care plan.", name: "Sarah M.", detail: "Adult care" },
+    more: [
+      { quote: "Our son is calmer and more himself. The team kept in touch and answered every question.", name: "Daniel R.", detail: "Parent of a teen patient", tag: "Families" },
+      { quote: "After years of trying, TMS gave me a new option. Every visit felt easy and calm.", name: "Michael T.", detail: "TMS patient", tag: "TMS" },
+      { quote: "Video visits made it simple to get care from home. The team always follows up.", name: "Eleanor P.", detail: "Video visit patient", tag: "Video visits" },
+      { quote: "The evaluation for our daughter was thorough and kind. We left with a clear plan and a team we trust.", name: "Priya K.", detail: "Parent of a child patient", tag: "Families" },
+      { quote: "I was nervous about TMS. They explained each step, and I always knew what to expect.", name: "James L.", detail: "TMS patient", tag: "TMS" },
+      { quote: "Finally a psychiatrist who listens. My questions were welcome, and nothing was decided without me.", name: "Anna V.", detail: "Adult care", tag: "Adults" },
+      { quote: "The team worked with our school and pediatrician, so everyone was on the same page.", name: "Marcus and Dee B.", detail: "Parents of a teen patient", tag: "Families" },
+      { quote: "I came for a second opinion and left with clarity. The visit was calm and unhurried.", name: "Robert C.", detail: "Second opinion", tag: "Adults" },
+    ],
+    note: "Names are shortened to protect privacy. Individual experiences vary, and care is not the same for everyone.",
+  },
 } as const;
