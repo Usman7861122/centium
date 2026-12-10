@@ -1,0 +1,119 @@
+---
+import PageLayout from "../components/layout/PageLayout.astro";
+import FadeIn from "../components/islands/FadeIn";
+import Testimonials from "../components/sections/Testimonials.astro";
+import { about as a } from "../data/about";
+---
+
+<PageLayout
+  title={a.hero.title}
+  eyebrow={a.hero.eyebrow}
+  lede={a.hero.lede}
+  image={a.hero.image}
+  description="Meet Dr. Ferhad Ahmad and the team at Centium Health, a psychiatry practice in San Francisco for children, teens and adults."
+  crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+>
+  <!-- 1. Meet Dr. Ahmad: photo and text share top and bottom edges -->
+  <section class="relative overflow-x-clip bg-gradient-to-b from-ivory to-[#eef2ee] py-24 lg:py-32">
+    <div class="mx-auto grid w-full max-w-[1400px] gap-16 px-6 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:px-12">
+      <div class="lg:col-span-5">
+        <FadeIn client:visible y={24}>
+          <div class="group/photo relative mx-auto max-w-[460px] lg:mx-0 lg:max-w-none">
+            <div class="absolute -bottom-5 -left-5 right-5 top-5 rounded-image bg-teal-deep/[0.09] transition-all duration-700 group-hover/photo:-bottom-7 group-hover/photo:-left-7"></div>
+            <div class="relative aspect-[4/5] overflow-hidden rounded-image bg-[#d9e3e1] shadow-[0_30px_60px_-30px_rgba(24,72,81,0.45)]">
+              <img src={a.story.photo} alt={a.story.photoAlt} width="1122" height="1402" loading="lazy" class="h-full w-full object-cover object-top mix-blend-multiply transition-transform duration-[1400ms] ease-out group-hover/photo:scale-[1.04]" />
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+
+      <div class="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
+        <FadeIn client:visible>
+          <p class="eyebrow text-teal-deep">{a.story.eyebrow}</p>
+          <h2 class="mt-5 font-heading text-[clamp(2.2rem,1.4rem+2.6vw,3.6rem)] font-light leading-[1.06] tracking-[-0.015em] text-ink">{a.story.name}</h2>
+          <p class="mt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-teal-deep">{a.story.role}</p>
+          <p class="mt-9 max-w-[40ch] border-l-2 border-gold pl-6 font-heading text-[clamp(1.3rem,1.1rem+0.8vw,1.75rem)] font-light leading-snug text-ink/90">{a.story.lead}</p>
+          <div class="mt-8 max-w-[58ch] space-y-5 text-[17px] leading-[1.8] text-ink/75">
+            {a.story.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        </FadeIn>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Credentials: three facts -->
+  <section class="relative overflow-hidden bg-[#184851] py-20 text-white lg:py-24">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_15%_0%,rgba(74,146,150,0.28),transparent_70%),radial-gradient(45%_50%_at_95%_100%,rgba(217,178,90,0.12),transparent_70%)]"></div>
+    <div class="relative mx-auto grid w-full max-w-[1400px] gap-px px-6 lg:grid-cols-3 lg:px-12">
+      {a.facts.map((f, i) => (
+        <FadeIn client:visible delay={i * 0.08}>
+          <div class="h-full border-t border-white/20 py-8 lg:px-8 lg:first:pl-0">
+            <p class="eyebrow text-gold">{f.label}</p>
+            <p class="mt-5 font-heading text-[clamp(1.8rem,1.3rem+1.4vw,2.6rem)] font-light leading-tight">{f.value}</p>
+            <p class="mt-3 max-w-[32ch] text-[16px] leading-relaxed text-white/75">{f.text}</p>
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. How we work -->
+  <section class="bg-ivory py-24 lg:py-32">
+    <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
+      <FadeIn client:visible>
+        <p class="eyebrow text-teal-deep">{a.approach.eyebrow}</p>
+        <h2 class="mt-5 max-w-[20ch] font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em] text-ink">{a.approach.title}</h2>
+      </FadeIn>
+      <div class="mt-14 grid gap-px overflow-hidden rounded-image border border-teal-deep/10 bg-teal-deep/10 sm:grid-cols-2 lg:grid-cols-4">
+        {a.approach.items.map((it) => (
+          <div class="group/c bg-ivory p-8 transition-colors duration-500 hover:bg-white lg:p-10">
+            <span class="block h-px w-10 bg-gold transition-all duration-500 group-hover/c:w-16"></span>
+            <h3 class="mt-7 font-heading text-[1.5rem] font-light leading-tight text-ink">{it.title}</h3>
+            <p class="mt-4 text-[16px] leading-relaxed text-ink/70">{it.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The practice: two visit options -->
+  <section class="bg-[#eef2ee] py-24 lg:py-32">
+    <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
+      <FadeIn client:visible>
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow text-teal-deep">{a.practice.eyebrow}</p>
+            <h2 class="mt-5 font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em] text-ink">{a.practice.title}</h2>
+          </div>
+          <p class="max-w-[44ch] text-[17px] leading-relaxed text-ink/70">{a.practice.text}</p>
+        </div>
+      </FadeIn>
+      <div class="mt-14 grid gap-8 md:grid-cols-2">
+        {a.practice.cards.map((c) => (
+          <article class="group/card relative isolate overflow-hidden rounded-image">
+            <img src={c.image} alt={c.alt} width="1100" height="1650" loading="lazy" class="aspect-[4/5] w-full object-cover object-center transition-transform duration-[1400ms] ease-out group-hover/card:scale-[1.04] md:aspect-[5/4]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#184851]/90 via-[#184851]/25 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-8 text-white">
+              <h3 class="font-heading text-[1.9rem] font-light leading-tight">{c.title}</h3>
+              <p class="mt-2 max-w-[36ch] text-[16px] leading-relaxed text-white/85">{c.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <!-- 5. Closing call to action -->
+  <section class="relative overflow-hidden bg-[#184851] py-24 text-white lg:py-28">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_80%_0%,rgba(74,146,150,0.3),transparent_70%)]"></div>
+    <div class="relative mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-10 px-6 lg:px-12">
+      <div>
+        <h2 class="max-w-[22ch] font-heading text-[clamp(2rem,1.3rem+2.4vw,3.2rem)] font-light leading-[1.1] tracking-[-0.015em]">{a.cta.title}</h2>
+        <p class="mt-4 max-w-[44ch] text-[17px] text-white/75">{a.cta.text}</p>
+      </div>
+      <a href={a.cta.href} class="btn-glow inline-flex items-center rounded-md border border-gold bg-gold px-9 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#184851] transition-colors duration-300 hover:bg-transparent hover:text-white">{a.cta.label}</a>
+    </div>
+  </section>
+</PageLayout>

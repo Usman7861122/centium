@@ -13,9 +13,10 @@ interface Props {
   title?: string;
   description?: string;
   overHero?: boolean;
+  noindex?: boolean;
 }
 
-const { title = site.title, description = site.description, overHero = false } = Astro.props;
+const { title = site.title, description = site.description, overHero = false, noindex = false } = Astro.props;
 
 // Link previews need full web addresses. Uses the real domain if set, else the Vercel domain at build time.
 const vercelHost = (globalThis as any).process?.env?.VERCEL_PROJECT_PRODUCTION_URL as string | undefined;
@@ -32,6 +33,7 @@ const image = `${origin}/og.jpg`;
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     {pageUrl && <link rel="canonical" href={pageUrl} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
