@@ -193,7 +193,7 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
                       className={`rounded-2xl px-5 pb-5 pt-5 ${g.flagship ? "bg-[#184851]/[0.06]" : ""}`}
                     >
                       <a
-                        href={`/services#${g.id}`}
+                        href={`/services/${g.id}`}
                         onClick={() => setMega(false)}
                         className="group/t block min-h-[6.6rem]"
                       >
@@ -286,7 +286,7 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
                           <div className="mt-4 space-y-6 border-l border-gold/40 pl-5">
                             {groups.map((g) => (
                               <div key={g.id}>
-                                <a href={`/services#${g.id}`} onClick={() => setOpen(false)} className="text-[12px] font-medium uppercase tracking-[0.2em] text-gold">{g.title}</a>
+                                <a href={`/services/${g.id}`} onClick={() => setOpen(false)} className="text-[12px] font-medium uppercase tracking-[0.2em] text-gold">{g.title}</a>
                                 <ul className="mt-2 space-y-1">
                                   {g.items.map((i) => (
                                     <li key={i.href}>

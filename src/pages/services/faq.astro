@@ -1,0 +1,71 @@
+---
+import PageLayout from "../../components/layout/PageLayout.astro";
+import FadeIn from "../../components/islands/FadeIn";
+
+const groups = [
+  { title: "Getting started", items: [
+    { q: "How do I book a first visit?", a: "Send us a message or call. We reply within one working day and help you choose the right first visit." },
+    { q: "Do you see children, teens and adults?", a: "Yes. Dr. Ahmad has fellowship training in child and adolescent psychiatry, and he also cares for adults." },
+    { q: "Can I meet by video?", a: "Yes. Video visits are available for people in California. You can also visit us in San Francisco." },
+    { q: "What should I bring to my first visit?", a: "A list of any medicines you take, notes from past care if you have them, and your questions." },
+  ]},
+  { title: "Care and treatment", items: [
+    { q: "Will I need medicine?", a: "Not by default. We talk through all options, including therapy, lifestyle steps and medicine, and you decide with us." },
+    { q: "What is TMS?", a: "TMS, or transcranial magnetic stimulation, is a non-invasive treatment that uses magnetic pulses. It is FDA-cleared for major depression and for OCD, and it may be considered when medicine has not helped enough." },
+    { q: "How do I know if TMS is right for me?", a: "We start with a conversation and a short screening. A doctor makes the final decision with you." },
+    { q: "Do you work with my other doctors or my child's school?", a: "Yes, with your permission. We can share information with your pediatrician, therapist or school so everyone works together." },
+  ]},
+  { title: "Privacy and support", items: [
+    { q: "Is my information private?", a: "Yes. We share information with others only with your permission, unless the law requires otherwise." },
+    { q: "What if I am in a crisis?", a: "If someone is in danger, call 911. You can also call or text 988, the Suicide and Crisis Lifeline, at any time." },
+  ]},
+];
+---
+
+<PageLayout
+  title="Clinical FAQs"
+  lead="Clear answers,"
+  words={["simply", "calmly", "honestly"]}
+  eyebrow="Questions"
+  lede="Common questions about visits, treatment and privacy at Centium Health."
+  description="Answers to common questions about psychiatric visits, TMS, medication, privacy and video visits at Centium Health in San Francisco."
+  crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: "Care and access", href: "/services/access" }, { label: "Clinical FAQs" }]}
+>
+  <section class="bg-ivory py-24 lg:py-32">
+    <div class="mx-auto w-full max-w-[1400px] space-y-20 px-6 lg:px-12">
+      {groups.map((g) => (
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-4">
+            <FadeIn client:visible>
+              <p class="eyebrow text-teal-deep">Questions</p>
+              <h2 class="mt-5 font-heading text-[clamp(2rem,1.3rem+2.2vw,3rem)] font-light leading-[1.1] tracking-[-0.015em] text-ink">{g.title}</h2>
+            </FadeIn>
+          </div>
+          <div class="lg:col-span-7 lg:col-start-6">
+            {g.items.map((f) => (
+              <details class="group/f border-t border-teal-deep/15 last:border-b">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-heading text-[1.25rem] font-light text-ink transition-colors hover:text-teal-deep [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span class="relative h-5 w-5 flex-none" aria-hidden="true">
+                    <span class="absolute left-0 top-1/2 h-px w-5 bg-gold"></span>
+                    <span class="absolute left-1/2 top-0 h-5 w-px bg-gold transition-transform duration-300 group-open/f:scale-y-0"></span>
+                  </span>
+                </summary>
+                <p class="max-w-[60ch] pb-7 text-[16.5px] leading-relaxed text-ink/70">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="relative overflow-hidden bg-[#184851] py-24 text-white lg:py-28">
+    <div class="relative mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-10 px-6 lg:px-12">
+      <div>
+        <h2 class="max-w-[22ch] font-heading text-[clamp(2rem,1.3rem+2.4vw,3.2rem)] font-light leading-[1.1] tracking-[-0.015em]">Still have a question?</h2>
+        <p class="mt-4 max-w-[44ch] text-[17px] text-white/75">Send us a message. We reply within one working day.</p>
+      </div>
+      <a href="/#contact" class="btn-glow inline-flex items-center rounded-md border border-gold bg-gold px-9 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#184851] transition-colors duration-300 hover:bg-transparent hover:text-white">Request a visit</a>
+    </div>
+  </section>
+</PageLayout>

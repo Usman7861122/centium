@@ -1,11 +1,14 @@
-export const pe = {
-  seoTitle: "Pediatric Psychiatric Evaluation",
+import type { ServicePageData } from "./serviceTypes";
+
+export const pe: ServicePageData = {
+  slug: "pediatric-evaluation",
+  name: "Pediatric evaluation",
   seoDescription:
     "A calm, thorough psychiatric evaluation for children and teens in San Francisco, with clear answers and a plan for your family. Led by Dr. Ferhad Ahmad, MD.",
   hero: {
     title: "Pediatric psychiatric evaluation",
     lead: "Understanding your child,",
-    words: ["clearly", "calmly", "together"] as const,
+    words: ["clearly", "calmly", "together"],
     eyebrow: "Child and adolescent care",
     lede: "A careful look at how your child thinks, feels and grows, so your family gets answers and a plan that fits.",
     image: "/images/hero.jpg",
@@ -78,4 +81,5 @@ export const pe = {
     label: "Request a visit",
     href: "/#contact",
   },
+  related: ["child-adhd", "youth-depression", "childhood-anxiety"],
 };

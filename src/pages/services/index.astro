@@ -1,0 +1,76 @@
+---
+import PageLayout from "../../components/layout/PageLayout.astro";
+import FadeIn from "../../components/islands/FadeIn";
+import { serviceGroups, servicesCta } from "../../data/services";
+import { categories } from "../../data/categories";
+import { serviceHref, megaTitles } from "../../data/nav";
+
+const h2 = "font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em]";
+const order = ["interventional", "child-adolescent", "adult", "access"] as const;
+---
+
+<PageLayout
+  title="Our services"
+  lead="Psychiatric care that is"
+  words={["complete", "modern", "personal"]}
+  eyebrow="Services"
+  lede="From a first evaluation to advanced treatment, everything is led by Dr. Ahmad in San Francisco or by video."
+  description="Psychiatric services at Centium Health in San Francisco: TMS and interventional psychiatry, child and adolescent care, adult psychiatry and video visits."
+  crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
+>
+  {order.map((id, i) => {
+    const g = serviceGroups.find((x) => x.id === id)!;
+    const c = categories[id];
+    const dark = i === 0;
+    const flip = i % 2 === 1;
+    return (
+      <section class={`${dark ? "relative overflow-hidden bg-[#184851] text-white" : i % 2 === 1 ? "bg-ivory" : "bg-[#eef2ee]"} py-24 lg:py-28`}>
+        {dark && <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_10%_0%,rgba(74,146,150,0.32),transparent_70%),radial-gradient(45%_50%_at_95%_100%,rgba(217,178,90,0.14),transparent_70%)]"></div>}
+        <div class="relative mx-auto grid w-full max-w-[1400px] gap-12 px-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-12">
+          <div class={`lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}>
+            <FadeIn client:visible>
+              <a href={`/services/${id}`} class="group/img relative block aspect-[4/5] overflow-hidden rounded-image">
+                <img src={c.photo} alt={c.photoAlt} width="1100" height="1650" loading="lazy" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover/img:scale-[1.04]" />
+              </a>
+            </FadeIn>
+          </div>
+          <div class={`lg:col-span-6 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-7"}`}>
+            <FadeIn client:visible delay={0.1}>
+              <p class={`eyebrow ${dark ? "text-gold" : "text-teal-deep"}`}>{c.intro.eyebrow}</p>
+              <h2 class={`mt-5 max-w-[16ch] ${h2} ${dark ? "" : "text-ink"}`}>{g.title}</h2>
+              <p class={`mt-6 max-w-[48ch] text-[17px] leading-relaxed ${dark ? "text-white/75" : "text-ink/70"}`}>{g.intro}</p>
+              <ul class="mt-8 grid gap-x-8 sm:grid-cols-2">
+                {g.items.filter((s) => !s.confirm).map((s) => (
+                  <li>
+                    <a href={serviceHref(s.slug)} class={`flex items-start gap-3 border-t py-3.5 text-[15.5px] leading-snug transition-colors ${dark ? "border-white/15 text-white/85 hover:text-gold" : "border-teal-deep/15 text-ink/80 hover:text-teal-deep"}`}>
+                      <span class="mt-2.5 block h-px w-4 flex-none bg-gold"></span>
+                      {megaTitles[s.slug] ?? s.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a href={`/services/${id}`} class={`group/m mt-8 inline-flex items-center gap-4 text-[12px] font-medium uppercase tracking-[0.22em] ${dark ? "text-gold" : "text-teal-deep"}`}>
+                Explore {c.name.toLowerCase()}
+                <span class="block h-px w-10 bg-gold transition-all duration-500 group-hover/m:w-16"></span>
+              </a>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="relative overflow-hidden bg-[#184851] py-24 text-white lg:py-28">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_80%_0%,rgba(74,146,150,0.3),transparent_70%)]"></div>
+    <div class="relative mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-10 px-6 lg:px-12">
+      <div>
+        <h2 class="max-w-[22ch] font-heading text-[clamp(2rem,1.3rem+2.4vw,3.2rem)] font-light leading-[1.1] tracking-[-0.015em]">Not sure where to start?</h2>
+        <p class="mt-4 max-w-[44ch] text-[17px] text-white/75">Send us a message. We will help you choose the right first visit.</p>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="/#contact" class="btn-glow inline-flex items-center rounded-md border border-gold bg-gold px-9 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#184851] transition-colors duration-300 hover:bg-transparent hover:text-white">{servicesCta.label}</a>
+        <a href="/#contact" class="inline-flex items-center rounded-md border border-white/40 px-9 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:border-gold hover:text-gold">{servicesCta.secondary}</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

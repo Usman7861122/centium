@@ -30,7 +30,7 @@ export const approach = {
         text: "Care shaped around the young person and their family, led by a doctor with fellowship training in child and adolescent psychiatry.",
         image: "/images/approach-teens.jpg",
         alt: "A teenage girl listening during a session with her doctor",
-        href: "/services#child-adolescent",
+        href: "/services/child-adolescent",
         link: "Child and adolescent care",
       },
       {
@@ -38,7 +38,7 @@ export const approach = {
         text: "Thoughtful evaluations and ongoing care for adults, with time to talk and a plan that suits your daily life.",
         image: "/images/approach-adults.jpg",
         alt: "A woman talking with her doctor in a warm, quiet room",
-        href: "/services#adult",
+        href: "/services/adult",
         link: "Adult psychiatric care",
       },
       {
@@ -46,7 +46,7 @@ export const approach = {
         text: "Dr. Ahmad has worked with TMS for more than ten years, a non-drug treatment we can talk through if it may help you.",
         image: "/images/services/interventional.jpg",
         alt: "A calm, bright consultation room",
-        href: "/services#interventional",
+        href: "/services/interventional",
         link: "Interventional psychiatry",
       },
     ],

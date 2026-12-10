@@ -1,0 +1,30 @@
+---
+import ServicePage from "../../components/layout/ServicePage.astro";
+import CategoryPage from "../../components/layout/CategoryPage.astro";
+import { allServicePages } from "../../data/serviceContent";
+import { serviceGroups } from "../../data/services";
+import { categories } from "../../data/categories";
+
+export function getStaticPaths() {
+  const cats = Object.keys(categories).map((id) => ({ params: { slug: id }, props: { kind: "category", id } }));
+  const pages = allServicePages
+    .filter((p) => p.slug !== "pediatric-evaluation") // lives at /pediatric-evaluation
+    .map((p) => ({ params: { slug: p.slug }, props: { kind: "service", id: p.slug } }));
+  return [...cats, ...pages];
+}
+
+const { kind, id } = Astro.props as { kind: "category" | "service"; id: string };
+const data = kind === "service" ? allServicePages.find((p) => p.slug === id) : undefined;
+const group = serviceGroups.find((g) => g.items.some((i) => i.slug === id || i.children?.some((c) => c.slug === id)));
+const cat = group ? categories[group.id] : undefined;
+const parent = id.includes("/") ? allServicePages.find((p) => p.slug === id.split("/")[0]) : undefined;
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  ...(cat ? [{ label: cat.name, href: `/services/${cat.id}` }] : []),
+  ...(parent ? [{ label: parent.name, href: `/services/${parent.slug}` }] : []),
+  { label: data?.name ?? "" },
+];
+---
+
+{kind === "category" ? <CategoryPage id={id as keyof typeof categories} /> : <ServicePage data={data!} crumbs={crumbs} />}
