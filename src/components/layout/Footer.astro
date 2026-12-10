@@ -79,6 +79,9 @@ const link = "inline-block py-1 text-[15px] text-white/75 transition-all duratio
         <li><a href="/privacy" class="transition-colors hover:text-gold">Privacy</a></li>
         <li><a href="/terms" class="transition-colors hover:text-gold">Terms</a></li>
         <li><a href="/accessibility" class="transition-colors hover:text-gold">Accessibility</a></li>
+        <li><a href="/cookies" class="transition-colors hover:text-gold">Cookies</a></li>
+        <li><a href="/notice-of-privacy-practices" class="transition-colors hover:text-gold">Privacy practices</a></li>
+        <li><button type="button" data-cookie-settings class="cursor-pointer transition-colors hover:text-gold">Cookie settings</button></li>
       </ul>
       <p class="flex items-center gap-3">
         <span>In an emergency, call 911 or 988.</span>
@@ -96,6 +99,9 @@ const link = "inline-block py-1 text-[15px] text-white/75 transition-all duratio
 </footer>
 
 <script>
+  document.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("[data-cookie-settings]")) window.dispatchEvent(new CustomEvent("centium:open-cookie-settings"));
+  });
   document.querySelector("[data-top]")?.addEventListener("click", (e) => {
     e.preventDefault();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

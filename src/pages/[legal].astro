@@ -1,0 +1,54 @@
+---
+import PageLayout from "../components/layout/PageLayout.astro";
+import FadeIn from "../components/islands/FadeIn";
+import { legalPages } from "../data/legal";
+
+export function getStaticPaths() {
+  return legalPages.map((p) => ({ params: { legal: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const others = legalPages.filter((x) => x.slug !== p.slug);
+---
+
+<PageLayout
+  title={p.title}
+  lead={p.lead}
+  words={p.words}
+  eyebrow="Legal"
+  lede={p.lede}
+  description={`${p.title} for Centium Health, San Francisco.`}
+  crumbs={[{ label: "Home", href: "/" }, { label: p.title }]}
+>
+  <section class="bg-ivory py-20 lg:py-28">
+    <div class="mx-auto grid w-full max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:px-12">
+      <aside class="lg:col-span-3">
+        <div class="lg:sticky lg:top-28">
+          <p class="eyebrow text-teal-deep">On this page</p>
+          <ol class="mt-5 space-y-3 border-l border-teal-deep/15 pl-5 text-[14.5px] text-ink/70">
+            {p.sections.map((s, i) => (<li><a href={`#s${i}`} class="transition-colors hover:text-teal-deep">{s.h}</a></li>))}
+          </ol>
+          <p class="mt-8 text-[13px] text-ink/50">Last updated {p.updated}</p>
+        </div>
+      </aside>
+      <div class="lg:col-span-8 lg:col-start-5">
+        {p.slug === "terms" || p.slug === "privacy" || p.slug === "notice-of-privacy-practices" || p.slug === "cookies" ? (
+          <p class="mb-12 rounded-image border border-gold/50 bg-gold/10 px-6 py-4 text-[14.5px] leading-relaxed text-ink/75">Draft for legal review. This text must be checked and approved by the practice's lawyer before launch. Items in [brackets] need real details.</p>
+        ) : null}
+        {p.sections.map((s, i) => (
+          <section id={`s${i}`} class="scroll-mt-28 border-t border-teal-deep/15 py-9 first:border-t-0 first:pt-0">
+            <h2 class="font-heading text-[1.7rem] font-light leading-tight tracking-[-0.01em] text-ink">{s.h}</h2>
+            {s.p?.map((t) => (<p class="mt-4 max-w-[70ch] text-[16.5px] leading-[1.75] text-ink/75">{t}</p>))}
+            {s.li && (
+              <ul class="mt-4 max-w-[70ch] space-y-3 text-[16.5px] leading-[1.7] text-ink/75">
+                {s.li.map((t) => (<li class="flex gap-4"><span class="mt-[0.7em] block h-px w-5 flex-none bg-gold"></span><span>{t}</span></li>))}
+              </ul>
+            )}
+          </section>
+        ))}
+        <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-teal-deep/15 pt-8 text-[14px]">
+          {others.map((o) => (<a href={`/${o.slug}`} class="text-teal-deep underline decoration-gold underline-offset-[6px]">{o.title}</a>))}
+        </div>
+      </div>
+    </div>
+  </section>
+</PageLayout>
