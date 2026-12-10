@@ -54,8 +54,8 @@ export const approach = {
   firstVisit: {
     eyebrow: "Before you come",
     title: "What to expect at your first visit",
-    image: "/images/services/adult.jpg",
-    alt: "A woman resting quietly by a bright window",
+    image: "/images/approach-welcome.jpg",
+    alt: "A doctor greeting a patient with a handshake in a bright clinic",
     points: [
       { title: "Time to talk", text: "The first visit is longer than a usual appointment, so you never feel hurried." },
       { title: "Your questions first", text: "Ask anything. We explain what we see and what it means in everyday language." },
