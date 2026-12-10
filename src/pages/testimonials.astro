@@ -1,6 +1,7 @@
 ---
 import PageLayout from "../components/layout/PageLayout.astro";
 import FadeIn from "../components/islands/FadeIn";
+import TestimonialWall from "../components/islands/TestimonialWall";
 import { testimonials as t } from "../data/testimonials";
 const f = t.page.featured;
 const h2 = "font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em]";
@@ -38,28 +39,14 @@ const h2 = "font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light lea
     </div>
   </section>
 
-  <!-- All reviews -->
+  <!-- Wall -->
   <section class="bg-[#eef2ee] py-24 lg:py-32">
     <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
       <FadeIn client:visible>
         <p class="eyebrow text-teal-deep">More voices</p>
         <h2 class={`mt-5 max-w-[18ch] text-ink ${h2}`}>Care that feels personal</h2>
       </FadeIn>
-      <div class="mt-14 grid border-l border-t border-teal-deep/15 md:grid-cols-2 lg:grid-cols-4">
-        {t.page.more.map((r) => (
-          <figure class="group/q flex flex-col justify-between border-b border-r border-teal-deep/15 p-8 transition-colors duration-500 hover:bg-white/60 lg:p-9">
-            <div>
-              <span class="inline-block text-[10.5px] font-medium uppercase tracking-[0.24em] text-gold">{r.tag}</span>
-              <blockquote class="mt-5 text-[16.5px] leading-relaxed text-ink/80">“{r.quote}”</blockquote>
-            </div>
-            <figcaption class="mt-8">
-              <span class="block h-px w-8 bg-gold transition-all duration-500 group-hover/q:w-14"></span>
-              <span class="mt-4 block font-heading text-[1.15rem] font-light text-ink">{r.name}</span>
-              <span class="block text-[14px] text-ink/55">{r.detail}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+      <div class="mt-12"><TestimonialWall client:load items={t.page.more as any} /></div>
       <p class="mt-10 max-w-[70ch] text-[14.5px] leading-relaxed text-ink/55">{t.page.note}</p>
     </div>
   </section>
