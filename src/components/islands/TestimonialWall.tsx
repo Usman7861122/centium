@@ -35,7 +35,7 @@ export default function TestimonialWall({ items }: { items: R[] }) {
         ))}
       </div>
 
-      <div className="mt-12 columns-1 gap-6 md:columns-2 lg:columns-3">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {shown.map((r) => (
             <motion.figure
@@ -45,12 +45,12 @@ export default function TestimonialWall({ items }: { items: R[] }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="relative mb-6 break-inside-avoid rounded-image border border-teal-deep/12 bg-white p-8 shadow-[0_18px_40px_-28px_rgba(24,72,81,0.4)] transition-all duration-500 hover:-translate-y-1 hover:border-gold/60"
+              className="relative flex h-full flex-col rounded-image border border-teal-deep/12 bg-white p-8 shadow-[0_18px_40px_-28px_rgba(24,72,81,0.4)] transition-all duration-500 hover:border-gold/60"
             >
               <svg viewBox="0 0 48 36" className="absolute right-7 top-7 h-7 w-9 text-gold/25" fill="currentColor" aria-hidden="true"><path d="M0 36V20C0 8 6 1 18 0v6C12 7 9 10 9 16h9v20H0zm27 0V20C27 8 33 1 45 0v6c-6 1-9 4-9 10h9v20H27z" /></svg>
               <Stars />
-              <blockquote className="mt-5 text-[17px] leading-[1.7] text-ink/80">{r.quote}</blockquote>
-              <figcaption className="mt-7 flex items-center gap-4 border-t border-teal-deep/10 pt-6">
+              <blockquote className="mt-5 flex-1 text-[17px] leading-[1.7] text-ink/80">{r.quote}</blockquote>
+              <figcaption className="mt-8 flex items-center gap-4 border-t border-teal-deep/10 pt-6">
                 <span className="grid h-12 w-12 flex-none place-items-center rounded-full bg-teal-deep font-heading text-[1.05rem] text-white" aria-hidden="true">{initials(r.name)}</span>
                 <span>
                   <span className="block text-[15.5px] font-medium text-ink">{r.name}</span>
