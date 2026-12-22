@@ -3,7 +3,7 @@ import { useReducedMotion } from "motion/react";
 
 /**
  * The Centium dot mark as a living field.
- * - Rings turn very slowly, and every dot drifts a little on its own.
+ * - The dots stay still. They only move when the cursor comes near.
  * - Near the cursor, dots move away, grow and glow, then settle back.
  * - Moving the cursor leaves a trail of tiny white and gold particles.
  * Drawn on a canvas (800 x 800 units) so it stays smooth.
@@ -139,7 +139,7 @@ export default function HeroDots({ compact = false }: { compact?: boolean }) {
     });
     io.observe(canvas);
 
-    const draw = (s: number) => {
+    const draw = (_s: number) => {
       const k = (size / VIEW) * dpr;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -156,9 +156,9 @@ export default function HeroDots({ compact = false }: { compact?: boolean }) {
 
       // Dots
       for (const d of dots) {
-        const ang = d.a0 + d.w * s;
-        const bx = C + Math.cos(ang) * d.r + Math.sin(s * 0.7 + d.seed) * 2.4;
-        const by = C + Math.sin(ang) * d.r + Math.cos(s * 0.55 + d.seed * 1.3) * 2.4;
+        const ang = d.a0; // still: the rings no longer turn
+        const bx = C + Math.cos(ang) * d.r;
+        const by = C + Math.sin(ang) * d.r;
 
         let near = 0;
         if (!reduce) {
@@ -186,7 +186,7 @@ export default function HeroDots({ compact = false }: { compact?: boolean }) {
       }
 
       // Center gold dot, breathing
-      const pulse = 1 + 0.35 * (0.5 + 0.5 * Math.sin((s / 7) * Math.PI * 2));
+      const pulse = 1;
       ctx.beginPath();
       ctx.arc(C, C, 9 * (reduce ? 1 : pulse), 0, Math.PI * 2);
       ctx.fillStyle = "#d9b25a";
