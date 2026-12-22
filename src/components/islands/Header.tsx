@@ -24,12 +24,12 @@ interface MenuGroup {
   items: { href: string; title: string }[];
 }
 
-/** Logo with the dotted icon turning slowly clockwise. The word mark stays still. */
+/** Logo. The dotted icon and the word mark stay still. */
 function LogoLayer({ src, mark, visible, alt }: { src: string; mark: string; visible: boolean; alt: string }) {
   return (
     <span aria-hidden={alt ? undefined : true} className={`absolute inset-0 transition-opacity duration-500 ${visible ? "opacity-100" : "opacity-0"}`}>
       {/* icon: the left part of the logo, cut out and turned around its own centre */}
-      <img src={mark} alt="" aria-hidden="true" className="spin-logo absolute left-0 top-0 aspect-square h-full w-auto max-w-none" />
+      <img src={mark} alt="" aria-hidden="true" className="absolute left-0 top-0 aspect-square h-full w-auto max-w-none" />
       {/* word mark: same image with the icon cut away */}
       <img src={src} alt={alt} className="h-full w-auto [clip-path:inset(0_0_0_18.5%)]" />
     </span>
@@ -100,7 +100,7 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
       >
         <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-6 lg:px-12">
           {/* Logo */}
-          <a href="/" aria-label="Centium Health, home" className="relative block h-9 lg:h-10">
+          <a href="/" aria-label="Centium Health, home" className="relative block h-11 lg:h-14">
             {/* invisible copy keeps the link the right size */}
             <img src="/logo/logo-horizontal.svg" alt="" aria-hidden="true" className="invisible h-full w-auto" />
             <LogoLayer src="/logo/logo-horizontal.svg" mark="/logo/mark-horizontal.svg" visible={!light} alt="Centium Health" />
