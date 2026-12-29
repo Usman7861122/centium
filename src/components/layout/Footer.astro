@@ -1,6 +1,6 @@
 ---
 import { site } from "../../data/site";
-import { navLinks, cta } from "../../data/nav";
+import { navItems, cta } from "../../data/nav";
 import { serviceGroups } from "../../data/services";
 import { contact } from "../../data/contact";
 
@@ -54,7 +54,7 @@ const link = "inline-block py-1 text-[15px] text-white/75 transition-all duratio
       <nav aria-label="Practice" class="lg:col-span-2 lg:col-start-7">
         <h3 class={colTitle}>Practice</h3>
         <ul class="mt-4">
-          {navLinks.filter((l) => l.href !== "/services").map((l) => (
+          {navItems.filter((l) => l.href !== "/services").map((l) => (
             <li><a href={l.href} class={link}>{l.label}</a></li>
           ))}
         </ul>

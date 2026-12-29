@@ -1,22 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/sections/Hero.astro";
-import About from "../components/sections/About.astro";
+import OurStory from "../components/sections/OurStory.astro";
+import Conditions from "../components/sections/Conditions.astro";
 import Services from "../components/sections/Services.astro";
-import WhyChoose from "../components/sections/WhyChoose.astro";
-import FirstVisitPortal from "../components/islands/FirstVisitPortal";
-import Bridge from "../components/sections/Bridge.astro";
-import Testimonials from "../components/sections/Testimonials.astro";
+import PlanVisit from "../components/sections/PlanVisit.astro";
 import Contact from "../components/sections/Contact.astro";
 ---
 
 <BaseLayout overHero>
   <Hero />
-  <About />
+  <OurStory />
+  <Conditions />
   <Services />
-  <WhyChoose />
-  <FirstVisitPortal client:load />
-  <Bridge />
-  <Testimonials />
+  <PlanVisit />
   <Contact />
 </BaseLayout>

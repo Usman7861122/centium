@@ -1,0 +1,33 @@
+---
+import FadeIn from "../islands/FadeIn";
+---
+
+<section id="story" class="relative overflow-hidden bg-ivory py-24 lg:py-32">
+  <div class="mx-auto grid w-full max-w-[1400px] items-center gap-14 px-6 lg:grid-cols-12 lg:gap-10 lg:px-12">
+    <div class="lg:col-span-6">
+      <FadeIn client:visible>
+        <p class="eyebrow text-teal-deep">Our Story</p>
+        <h2 class="mt-5 max-w-[16ch] font-heading text-[clamp(2.2rem,1.4rem+2.8vw,3.8rem)] font-light leading-[1.06] tracking-[-0.015em] text-ink">One hundred details. One whole person.</h2>
+        <p class="mt-8 max-w-[52ch] text-[18px] leading-[1.8] text-ink/75">Centium comes from <em>centum</em>, the Latin word for one hundred. It stands for completeness and our commitment to give each patient our full attention. At Centium Health, we listen closely and look at the whole person, from health history to daily life.</p>
+        <p class="mt-6 max-w-[52ch] text-[18px] leading-[1.8] text-ink/75">Our mission is complete, meticulous and compassionate psychiatric care for children, adolescents and adults.</p>
+        <div class="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+          <a href="/about" class="group inline-flex items-center gap-4 text-[12px] font-medium uppercase tracking-[0.22em] text-teal-deep"><span>About Centium Health</span><span class="block h-px w-12 bg-teal-deep/50 transition-all duration-500 group-hover:w-20 group-hover:bg-gold"></span></a>
+          <a href="/team" class="group inline-flex items-center gap-4 text-[12px] font-medium uppercase tracking-[0.22em] text-teal-deep"><span>Meet the Team</span><span class="block h-px w-12 bg-teal-deep/50 transition-all duration-500 group-hover:w-20 group-hover:bg-gold"></span></a>
+        </div>
+      </FadeIn>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8">
+      <FadeIn client:visible delay={0.1}>
+        <svg viewBox="0 0 120 120" class="mx-auto h-auto w-full max-w-[420px] text-teal-deep" role="img" aria-label="A circle of one hundred dots, the Centium symbol">
+          {Array.from({ length: 100 }).map((_, i) => {
+            const ring = i < 7 ? 0 : i < 20 ? 1 : i < 39 ? 2 : i < 64 ? 3 : 4;
+            const start = [0, 7, 20, 39, 64][ring]; const n = [7, 13, 19, 25, 36][ring];
+            const ang = ((i - start) / n) * Math.PI * 2; const r = [10, 20, 31, 42, 53][ring];
+            return <circle cx={60 + Math.cos(ang) * r} cy={60 + Math.sin(ang) * r} r={0.9 + ring * 0.25} fill="currentColor" opacity={0.45 + ring * 0.1} />;
+          })}
+          <circle cx="60" cy="60" r="2.6" fill="#d9b25a" />
+        </svg>
+      </FadeIn>
+    </div>
+  </div>
+</section>

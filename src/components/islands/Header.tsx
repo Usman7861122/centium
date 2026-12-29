@@ -1,27 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-interface NavLink {
-  label: string;
-  href: string;
-}
+interface NavChild { label: string; href: string }
+interface NavItem { label: string; href: string; children?: NavChild[] }
 
 interface Props {
-  links: NavLink[];
-  cta: NavLink;
-  /** "dark" = header sits on a dark/photo hero, so logo and text are white until you scroll */
+  items: NavItem[];
+  cta: { label: string; href: string };
+  /** true when the page starts with a dark hero image (white logo + text at the top) */
   overHero?: boolean;
   currentPath?: string;
-  groups?: MenuGroup[];
-  servicesCta?: { label: string; secondary: string; href: string };
-}
-
-interface MenuGroup {
-  id: string;
-  title: string;
-  intro: string;
-  flagship: boolean;
-  items: { href: string; title: string }[];
 }
 
 /** Logo. The dotted icon and the word mark stay still. */
@@ -36,17 +24,19 @@ function LogoLayer({ src, mark, visible, alt }: { src: string; mark: string; vis
   );
 }
 
-export default function Header({ links, cta, overHero = false, currentPath = "/", groups = [], servicesCta }: Props) {
+export default function Header({ items, cta, overHero = false, currentPath = "/" }: Props) {
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const [mega, setMega] = useState(false);
-  const [mobileServices, setMobileServices] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState<string | null>(null);
+  const mega = openMenu !== null;
+  const setMega = (v: boolean) => { if (!v) setOpenMenu(null); };
   const closeTimer = useRef<number | undefined>(undefined);
 
   // Open right away, close after a short pause so moving the mouse never makes it flicker.
-  const openMega = () => { window.clearTimeout(closeTimer.current); setMega(true); };
+  const openMega = (label: string) => { window.clearTimeout(closeTimer.current); setOpenMenu(label); };
   const closeMega = (delay = 160) => {
     window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => setMega(false), delay);
@@ -98,9 +88,9 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
         onMouseLeave={() => closeMega()}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setMega(false); }}
       >
-        <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-6 lg:px-12">
+        <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-6 lg:px-8 min-[1500px]:px-12">
           {/* Logo */}
-          <a href="/" aria-label="Centium Health, home" className="relative block h-11 lg:h-14">
+          <a href="/" aria-label="Centium Health, home" className="relative block h-11 flex-none">
             {/* invisible copy keeps the link the right size */}
             <img src="/logo/logo-horizontal.svg" alt="" aria-hidden="true" className="invisible h-full w-auto" />
             <LogoLayer src="/logo/logo-horizontal.svg" mark="/logo/mark-horizontal.svg" visible={!light} alt="Centium Health" />
@@ -108,40 +98,54 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
           </a>
 
           {/* Desktop nav */}
-          <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
-            {links.map((l) => {
-              const active = currentPath.startsWith(l.href);
-              const isServices = l.href === "/services" && groups.length > 0;
+          <nav aria-label="Main" className="hidden items-center gap-4 min-[1380px]:flex min-[1500px]:gap-6 min-[1380px]:pl-6">
+            {items.map((l) => {
+              const active = currentPath === l.href || (l.href !== "/" && currentPath.startsWith(l.href + "/"));
+              const has = !!l.children;
+              const isOpen = openMenu === l.label;
               return (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  aria-haspopup={isServices ? "true" : undefined}
-                  aria-expanded={isServices ? mega : undefined}
-                  onMouseEnter={isServices ? openMega : () => closeMega(0)}
-                  onFocus={isServices ? openMega : undefined}
-                  aria-current={active ? "page" : undefined}
-                  className={`group relative text-[13px] font-medium uppercase tracking-[0.18em] transition-colors duration-500 ${textColor}`}
-                >
-                  {isServices ? (
+                <div key={l.label} className="relative" onMouseEnter={() => (has ? openMega(l.label) : closeMega(0))}>
+                  <a
+                    href={l.href}
+                    aria-haspopup={has ? "true" : undefined}
+                    aria-expanded={has ? isOpen : undefined}
+                    onFocus={has ? () => openMega(l.label) : undefined}
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative whitespace-nowrap text-[11.5px] font-medium uppercase tracking-[0.06em] transition-colors duration-500 min-[1500px]:text-[12px] min-[1500px]:tracking-[0.14em] ${textColor}`}
+                  >
                     <span className="inline-flex items-center gap-1.5">
                       {l.label}
-                      <svg aria-hidden="true" viewBox="0 0 10 6" className={`h-[6px] w-[10px] flex-none transition-transform duration-300 ${mega ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M1 1l4 4 4-4" /></svg>
+                      {has && <svg aria-hidden="true" viewBox="0 0 10 6" className={`h-[6px] w-[10px] flex-none transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M1 1l4 4 4-4" /></svg>}
                     </span>
-                  ) : (
-                    l.label
-                  )}
-                  <span
-                    className={`absolute -bottom-1.5 left-0 h-px w-full origin-left bg-gold transition-transform duration-500 ${
-                      active || (isServices && mega) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                    }`}
-                  />
-                </a>
+                    <span className={`absolute -bottom-1.5 left-0 h-px w-full origin-left bg-gold transition-transform duration-500 ${active || isOpen ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+                  </a>
+                  <AnimatePresence>
+                    {has && isOpen && (
+                      <motion.ul
+                        key="dd"
+                        initial={reduce ? false : { opacity: 0, y: -6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: reduce ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute left-1/2 top-full z-50 mt-5 min-w-[17rem] -translate-x-1/2 rounded-image border border-teal-deep/10 bg-ivory p-2 shadow-[0_28px_50px_-24px_rgba(24,72,81,0.4)]"
+                      >
+                        {l.children!.map((c) => (
+                          <li key={c.href + c.label}>
+                            <a href={c.href} onClick={() => setMega(false)} className="group/l flex items-center gap-3 rounded-md px-4 py-2.5 text-[14.5px] normal-case tracking-normal text-ink/85 transition-colors hover:bg-teal-deep/[0.06] hover:text-teal-deep">
+                              <span aria-hidden="true" className="h-px w-2.5 flex-none bg-gold/70 transition-all duration-300 group-hover/l:w-4" />
+                              {c.label}
+                            </a>
+                          </li>
+                        ))}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
+                </div>
               );
             })}
             <a
               href={cta.href}
-              className={`btn-glow border px-6 py-2.5 text-[12px] font-medium uppercase tracking-[0.18em] transition-all duration-500 ${
+              className={`btn-glow border px-4 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.12em] whitespace-nowrap transition-all duration-500 ${
                 light
                   ? "border-white/70 text-white hover:bg-white hover:text-teal-deep"
                   : "border-teal-deep text-teal-deep hover:bg-teal-deep hover:text-white"
@@ -158,7 +162,7 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className={`relative flex h-11 w-11 items-center justify-center lg:hidden ${textColor}`}
+            className={`relative flex h-11 w-11 items-center justify-center min-[1380px]:hidden ${textColor}`}
           >
             <span
               className={`absolute h-px w-6 bg-current transition-transform duration-300 ${
@@ -173,80 +177,7 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
           </button>
         </div>
 
-        {/* Services mega menu */}
-        <AnimatePresence>
-          {mega && groups.length > 0 && (
-            <motion.div
-              key="mega"
-              initial={reduce ? false : { opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-              onMouseEnter={openMega}
-              className="absolute inset-x-0 top-full hidden border-b border-teal-deep/10 bg-ivory shadow-[0_28px_50px_-24px_rgba(24,72,81,0.35)] lg:block"
-            >
-              <div className="mx-auto max-w-[1400px] px-12 pb-7 pt-6">
-                <div className="grid grid-cols-4 gap-6">
-                  {groups.map((g) => (
-                    <div
-                      key={g.id}
-                      className={`rounded-2xl px-5 pb-5 pt-5 ${g.flagship ? "bg-[#184851]/[0.06]" : ""}`}
-                    >
-                      <a
-                        href={`/services/${g.id}`}
-                        onClick={() => setMega(false)}
-                        className="group/t block min-h-[6.6rem]"
-                      >
-                        <span className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.2em] text-teal-deep">
-                          {g.title}
-                          <span aria-hidden="true" className="translate-x-0 text-gold opacity-0 transition-all duration-300 group-hover/t:translate-x-1 group-hover/t:opacity-100">→</span>
-                        </span>
-                        <span className="mt-2 block max-w-[30ch] text-[13.5px] font-light leading-snug text-ink/65">{g.intro}</span>
-                      </a>
-                      <span className="mt-4 block h-px bg-gradient-to-r from-gold/70 to-transparent" />
-                      <ul className="mt-3 space-y-0.5">
-                        {g.items.map((i, idx) => (
-                          <li key={i.href}>
-                            <a
-                              href={i.href}
-                              onClick={() => setMega(false)}
-                              className={`group/l relative flex items-start gap-2 rounded-md py-1.5 text-[14.5px] leading-snug text-ink/85 transition-colors duration-200 hover:text-teal-deep focus-visible:text-teal-deep ${g.flagship && idx === 0 ? "font-medium" : ""}`}
-                            >
-                              <span aria-hidden="true" className="mt-[0.62em] h-px w-2.5 flex-none bg-gold/70 transition-all duration-300 group-hover/l:w-4" />
-                              <span>{i.title}</span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-                {servicesCta && (
-                  <div className="mt-6 flex items-center justify-between gap-6 border-t border-teal-deep/10 pt-6">
-                    <p className="text-[14.5px] font-light text-ink/70">Not sure where to start? We will help you choose.</p>
-                    <div className="flex items-center gap-3">
-                      <a
-                        href={servicesCta.href}
-                        onClick={() => setMega(false)}
-                        className="rounded-md border border-gold bg-gold px-6 py-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-teal-deep transition-colors duration-300 hover:bg-transparent"
-                      >
-                        {servicesCta.label}
-                      </a>
-                      <a
-                        href={servicesCta.href}
-                        onClick={() => setMega(false)}
-                        className="rounded-md border border-teal-deep/40 px-6 py-3 text-[12px] font-medium uppercase tracking-[0.18em] text-teal-deep transition-colors duration-300 hover:bg-teal-deep hover:text-white"
-                      >
-                        {servicesCta.secondary}
-                      </a>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.header>
+        </motion.header>
 
       {/* Mobile menu */}
       <AnimatePresence>
@@ -257,56 +188,29 @@ export default function Header({ links, cta, overHero = false, currentPath = "/"
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduce ? 0 : 0.35 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between gap-8 overflow-y-auto bg-teal-deep px-6 pb-10 pt-28 text-white lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between gap-8 overflow-y-auto bg-teal-deep px-6 pb-10 pt-28 text-white min-[1380px]:hidden"
           >
             <nav aria-label="Mobile">
               <ul className="space-y-6">
-                {links.map((l, i) => (
+                {items.map((l, i) => (
                   <motion.li
-                    key={l.href}
+                    key={l.label}
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: reduce ? 0 : 0.1 + i * 0.06, duration: 0.5, ease: "easeOut" }}
+                    transition={{ delay: reduce ? 0 : 0.05 + i * 0.04, duration: 0.5, ease: "easeOut" }}
                   >
-                    {l.href === "/services" && groups.length > 0 ? (
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <a href={l.href} onClick={() => setOpen(false)} className="font-heading text-3xl font-light tracking-wide">{l.label}</a>
-                          <button
-                            type="button"
-                            onClick={() => setMobileServices((v) => !v)}
-                            aria-expanded={mobileServices}
-                            aria-label={mobileServices ? "Hide services" : "Show services"}
-                            className="flex h-11 w-11 items-center justify-center text-gold"
-                          >
-                            <span aria-hidden="true" className={`text-xl transition-transform duration-300 ${mobileServices ? "rotate-180" : ""}`}>⌄</span>
-                          </button>
-                        </div>
-                        {mobileServices && (
-                          <div className="mt-4 space-y-6 border-l border-gold/40 pl-5">
-                            {groups.map((g) => (
-                              <div key={g.id}>
-                                <a href={`/services/${g.id}`} onClick={() => setOpen(false)} className="text-[12px] font-medium uppercase tracking-[0.2em] text-gold">{g.title}</a>
-                                <ul className="mt-2 space-y-1">
-                                  {g.items.map((i) => (
-                                    <li key={i.href}>
-                                      <a href={i.href} onClick={() => setOpen(false)} className="block py-1 text-[15px] font-light text-white/85">{i.title}</a>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <a
-                        href={l.href}
-                        onClick={() => setOpen(false)}
-                        className="font-heading text-3xl font-light tracking-wide"
-                      >
-                        {l.label}
-                      </a>
+                    <div className="flex items-center justify-between">
+                      <a href={l.href} onClick={() => setOpen(false)} className="font-heading text-[1.75rem] font-light tracking-wide">{l.label}</a>
+                      {l.children && (
+                        <button type="button" onClick={() => setMobileOpen(mobileOpen === l.label ? null : l.label)} aria-expanded={mobileOpen === l.label} aria-label={`Show ${l.label} links`} className="flex h-11 w-11 items-center justify-center text-gold">
+                          <span aria-hidden="true" className={`text-xl transition-transform duration-300 ${mobileOpen === l.label ? "rotate-180" : ""}`}>⌄</span>
+                        </button>
+                      )}
+                    </div>
+                    {l.children && mobileOpen === l.label && (
+                      <ul className="mt-2 space-y-1 border-l border-gold/40 pl-5">
+                        {l.children.map((c) => (<li key={c.href + c.label}><a href={c.href} onClick={() => setOpen(false)} className="block py-1.5 text-[15.5px] font-light text-white/85">{c.label}</a></li>))}
+                      </ul>
                     )}
                   </motion.li>
                 ))}

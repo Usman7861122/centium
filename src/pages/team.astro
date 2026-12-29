@@ -1,0 +1,42 @@
+---
+import PageLayout from "../components/layout/PageLayout.astro";
+import FadeIn from "../components/islands/FadeIn";
+import { team } from "../data/team";
+---
+
+<PageLayout
+  title="Meet the Team"
+  lead="The people who"
+  words={["listen", "care", "guide"]}
+  eyebrow="Our Story"
+  lede="Meet the clinicians behind Centium Health."
+  description="Meet Dr. Ferhad Ahmad, board-certified psychiatrist and founder of Centium Health in San Francisco, and the Centium care team."
+  crumbs={[{ label: "Home", href: "/" }, { label: "Our Story" }, { label: "Meet the Team" }]}
+>
+  {team.map((m, i) => (
+    <section id={m.slug} class={`py-24 lg:py-32 ${i % 2 ? "bg-[#eef2ee]" : "bg-ivory"}`}>
+      <div class="mx-auto grid w-full max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:gap-10 lg:px-12">
+        <div class="lg:col-span-4">
+          <FadeIn client:visible y={24}>
+            <div class="lg:sticky lg:top-28">
+              <div class="mx-auto aspect-[4/5] max-w-[440px] overflow-hidden rounded-image bg-[#d9e3e1] shadow-[0_30px_60px_-30px_rgba(24,72,81,0.45)] lg:mx-0 lg:max-w-none">
+                <img src={m.photo} alt={m.photoAlt} width="1122" height="1402" loading="lazy" class="h-full w-full object-cover object-top mix-blend-multiply" />
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6">
+          <FadeIn client:visible>
+            <p class="eyebrow text-teal-deep">Meet {m.name}</p>
+            <h2 class="mt-5 font-heading text-[clamp(2.2rem,1.4rem+2.6vw,3.6rem)] font-light leading-[1.06] tracking-[-0.015em] text-ink">{m.name}</h2>
+            <p class="mt-4 text-[12px] font-medium uppercase tracking-[0.12em] text-teal-deep">{m.title}</p>
+            <div class="mt-9 max-w-[62ch] space-y-6 text-[17.5px] leading-[1.85] text-ink/80">
+              {m.bio.map((p) => <p>{p}</p>)}
+            </div>
+            <a href="/contact" class="btn-glow mt-10 inline-flex items-center rounded-md border border-gold bg-gold px-9 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#184851] transition-colors duration-300 hover:bg-transparent">Request a visit</a>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+  ))}
+</PageLayout>

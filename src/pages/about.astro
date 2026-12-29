@@ -1,146 +1,49 @@
 ---
 import PageLayout from "../components/layout/PageLayout.astro";
 import FadeIn from "../components/islands/FadeIn";
-import Testimonials from "../components/sections/Testimonials.astro";
-import { about as a } from "../data/about";
+import { aboutCentium as a } from "../data/aboutCentium";
 ---
 
 <PageLayout
-  title={a.hero.title}
-  lead={a.hero.lead}
-  words={a.hero.words}
-  eyebrow={a.hero.eyebrow}
-  lede={a.hero.lede}
-  image={a.hero.image}
-  description="Meet Dr. Ferhad Ahmad and the team at Centium Health, a psychiatry practice in San Francisco for children, teens and adults."
-  crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+  title={a.title}
+  lead="Inspired by One Hundred,"
+  words={["Committed to You."]}
+  eyebrow="Our Story"
+  lede="A psychiatry practice in San Francisco for children, adolescents and adults."
+  image="/images/hero.jpg"
+  description="About Centium Health: the story behind the name, our mission and our vision for complete, compassionate psychiatric care in San Francisco."
+  crumbs={[{ label: "Home", href: "/" }, { label: "Our Story" }, { label: "About Centium Health" }]}
 >
-  <!-- 1. Meet Dr. Ahmad: photo and text share top and bottom edges -->
-  <section class="relative overflow-x-clip bg-gradient-to-b from-ivory to-[#eef2ee] py-24 lg:py-32">
-    <div class="mx-auto grid w-full max-w-[1400px] gap-16 px-6 lg:grid-cols-12 lg:items-stretch lg:gap-8 lg:px-12">
-      <div class="lg:col-span-5">
-        <FadeIn client:visible y={24}>
-          <div class="group/photo relative mx-auto max-w-[460px] lg:mx-0 lg:max-w-none">
-            <div class="absolute -bottom-5 -left-5 right-5 top-5 rounded-image bg-teal-deep/[0.09] transition-all duration-700 group-hover/photo:-bottom-7 group-hover/photo:-left-7"></div>
-            <div class="relative aspect-[4/5] overflow-hidden rounded-image bg-[#d9e3e1] shadow-[0_30px_60px_-30px_rgba(24,72,81,0.45)]">
-              <img src={a.story.photo} alt={a.story.photoAlt} width="1122" height="1402" loading="lazy" class="h-full w-full object-cover object-top mix-blend-multiply transition-transform duration-[1400ms] ease-out group-hover/photo:scale-[1.04]" />
-            </div>
-          </div>
-        </FadeIn>
-      </div>
-
-      <div class="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
-        <FadeIn client:visible>
-          <p class="eyebrow text-teal-deep">{a.story.eyebrow}</p>
-          <h2 class="mt-5 font-heading text-[clamp(2.2rem,1.4rem+2.6vw,3.6rem)] font-light leading-[1.06] tracking-[-0.015em] text-ink">{a.story.name}</h2>
-          <p class="mt-4 text-[11px] font-medium uppercase tracking-[0.12em] text-teal-deep">{a.story.role}</p>
-          <p class="mt-9 max-w-[40ch] border-l-2 border-gold pl-6 font-heading text-[clamp(1.3rem,1.1rem+0.8vw,1.75rem)] font-light leading-snug text-ink/90">{a.story.lead}</p>
-          <div class="mt-8 max-w-[58ch] space-y-5 text-[17px] leading-[1.8] text-ink/75">
-            {a.story.paragraphs.map((p) => <p>{p}</p>)}
-          </div>
-        </FadeIn>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Credentials -->
-  <section class="relative overflow-hidden bg-[#184851] py-24 text-white lg:py-32">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_10%_0%,rgba(74,146,150,0.32),transparent_70%),radial-gradient(45%_50%_at_95%_100%,rgba(217,178,90,0.14),transparent_70%)]"></div>
-    <div class="drift pointer-events-none absolute -right-24 top-10 h-[360px] w-[360px] rounded-full bg-teal-soft/20 blur-3xl"></div>
-
-    <div class="relative mx-auto w-full max-w-[1400px] px-6 lg:px-12">
-      <FadeIn client:visible>
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="eyebrow text-gold">{a.credentials.eyebrow}</p>
-            <h2 class="mt-5 max-w-[24ch] font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em]">{a.credentials.title}</h2>
-          </div>
-          <p class="max-w-[40ch] text-[17px] leading-relaxed text-white/70">{a.credentials.text}</p>
-        </div>
-      </FadeIn>
-
-      <div class="mt-14 grid gap-5 lg:grid-cols-3 lg:gap-6">
-        {a.credentials.items.map((c, i) => (
-          <FadeIn client:visible delay={i * 0.08}>
-            <article class="group/cr relative flex h-full flex-col overflow-hidden rounded-image border border-white/15 bg-white/[0.06] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-gold/60 hover:bg-white/[0.1] lg:min-h-[22rem] lg:p-10">
-              <span class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-gold/10 opacity-0 blur-2xl transition-opacity duration-700 group-hover/cr:opacity-100"></span>
-              <span class="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 text-gold transition-all duration-500 group-hover/cr:bg-gold group-hover/cr:text-[#184851]">
-                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {c.icon === "shield" && (<><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" /><path d="M8.7 12.2l2.3 2.3 4.3-4.6" /></>)}
-                  {c.icon === "cap" && (<><path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z" /><path d="M6.5 11.8V16c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.2" /><path d="M21.5 9.5V15" /></>)}
-                  {c.icon === "pulse" && (<><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6" /></>)}
-                </svg>
-              </span>
-              <p class="eyebrow mt-9 text-gold">{c.label}</p>
-              <p class="mt-4 font-heading text-[clamp(1.7rem,1.3rem+1vw,2.3rem)] font-light leading-[1.15]">{c.value}</p>
-              <span class="mt-auto block pt-8">
-                <span class="block h-px w-full bg-gradient-to-r from-gold/70 to-transparent"></span>
-                <span class="mt-5 block max-w-[34ch] text-[16px] leading-relaxed text-white/75">{c.text}</span>
-              </span>
-            </article>
-          </FadeIn>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. How we work -->
   <section class="bg-ivory py-24 lg:py-32">
-    <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
+    <div class="mx-auto grid w-full max-w-[1400px] gap-14 px-6 lg:grid-cols-12 lg:px-12">
       <FadeIn client:visible>
-        <p class="eyebrow text-teal-deep">{a.approach.eyebrow}</p>
-        <h2 class="mt-5 max-w-[20ch] font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em] text-ink">{a.approach.title}</h2>
-      </FadeIn>
-      <div class="mt-14 grid gap-px overflow-hidden rounded-image border border-teal-deep/10 bg-teal-deep/10 sm:grid-cols-2 lg:grid-cols-4">
-        {a.approach.items.map((it) => (
-          <div class="group/c bg-ivory p-8 transition-colors duration-500 hover:bg-white lg:p-10">
-            <span class="block h-px w-10 bg-gold transition-all duration-500 group-hover/c:w-16"></span>
-            <h3 class="mt-7 font-heading text-[1.5rem] font-light leading-tight text-ink">{it.title}</h3>
-            <p class="mt-4 text-[16px] leading-relaxed text-ink/70">{it.text}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. The practice: two visit options -->
-  <section class="bg-[#eef2ee] py-24 lg:py-32">
-    <div class="mx-auto w-full max-w-[1400px] px-6 lg:px-12">
-      <FadeIn client:visible>
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="eyebrow text-teal-deep">{a.practice.eyebrow}</p>
-            <h2 class="mt-5 font-heading text-[clamp(2.1rem,1.3rem+2.6vw,3.4rem)] font-light leading-[1.08] tracking-[-0.015em] text-ink">{a.practice.title}</h2>
-          </div>
-          <p class="max-w-[44ch] text-[17px] leading-relaxed text-ink/70">{a.practice.text}</p>
+        <div class="lg:col-span-4 lg:col-start-1">
+          <p class="eyebrow text-teal-deep">The name</p>
+          <p class="mt-6 font-heading text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] font-light leading-snug text-ink">Centum is the Latin word for one hundred.</p>
+          <svg viewBox="0 0 120 120" class="mt-10 h-40 w-40 text-teal-deep" aria-hidden="true">
+            {Array.from({ length: 100 }).map((_, i) => {
+              const ring = i < 7 ? 0 : i < 20 ? 1 : i < 39 ? 2 : i < 64 ? 3 : 4;
+              const start = [0, 7, 20, 39, 64][ring]; const n = [7, 13, 19, 25, 36][ring];
+              const ang = ((i - start) / n) * Math.PI * 2; const r = [10, 20, 31, 42, 53][ring];
+              return <circle cx={60 + Math.cos(ang) * r} cy={60 + Math.sin(ang) * r} r={0.9 + ring * 0.25} fill="currentColor" opacity={0.45 + ring * 0.1} />;
+            })}
+            <circle cx="60" cy="60" r="2.6" fill="#d9b25a" />
+          </svg>
         </div>
       </FadeIn>
-      <div class="mt-14 grid gap-8 md:grid-cols-2">
-        {a.practice.cards.map((c) => (
-          <article class="group/card relative isolate overflow-hidden rounded-image">
-            <img src={c.image} alt={c.alt} width="1100" height="1650" loading="lazy" class="aspect-[4/5] w-full object-cover object-center transition-transform duration-[1400ms] ease-out group-hover/card:scale-[1.04] md:aspect-[5/4]" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#184851]/90 via-[#184851]/25 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 p-8 text-white">
-              <h3 class="font-heading text-[1.9rem] font-light leading-tight">{c.title}</h3>
-              <p class="mt-2 max-w-[36ch] text-[16px] leading-relaxed text-white/85">{c.text}</p>
-            </div>
-          </article>
-        ))}
+      <div class="lg:col-span-7 lg:col-start-6">
+        <FadeIn client:visible delay={0.1}>
+          <div class="max-w-[62ch] space-y-7 text-[18px] leading-[1.85] text-ink/80">
+            {a.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <p class="mt-12 border-l-2 border-gold pl-6 font-heading text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] font-light text-ink">{a.closing}</p>
+          <p class="mt-8 text-[17px] text-ink">{a.signature.name}</p>
+          <p class="text-[13px] uppercase tracking-[0.18em] text-teal-deep">{a.signature.role}</p>
+          <a href="/team" class="group mt-10 inline-flex items-center gap-4 text-[12px] font-medium uppercase tracking-[0.22em] text-teal-deep">
+            <span>Meet the team</span><span class="block h-px w-12 bg-teal-deep/50 transition-all duration-500 group-hover:w-20 group-hover:bg-gold"></span>
+          </a>
+        </FadeIn>
       </div>
-    </div>
-  </section>
-
-  <Testimonials />
-
-  <!-- 5. Closing call to action -->
-  <section class="relative overflow-hidden bg-[#184851] py-24 text-white lg:py-28">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_70%_at_80%_0%,rgba(74,146,150,0.3),transparent_70%)]"></div>
-    <div class="relative mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-10 px-6 lg:px-12">
-      <div>
-        <h2 class="max-w-[22ch] font-heading text-[clamp(2rem,1.3rem+2.4vw,3.2rem)] font-light leading-[1.1] tracking-[-0.015em]">{a.cta.title}</h2>
-        <p class="mt-4 max-w-[44ch] text-[17px] text-white/75">{a.cta.text}</p>
-      </div>
-      <a href={a.cta.href} class="btn-glow inline-flex items-center rounded-md border border-gold bg-gold px-9 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#184851] transition-colors duration-300 hover:bg-transparent hover:text-white">{a.cta.label}</a>
     </div>
   </section>
 </PageLayout>

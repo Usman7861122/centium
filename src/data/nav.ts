@@ -1,10 +1,41 @@
-// Placeholder menu. Final pages will be confirmed with the client.
-export const navLinks = [
-  { label: "About", href: "/about" },
-  { label: "Approach", href: "/approach" },
-  { label: "Services", href: "/services" },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "Contact", href: "/contact" },
+// Site menu. Structure follows Dr. Ahmad's request (Dec 28). Each top item can open a dropdown.
+export type NavChild = { label: string; href: string };
+export type NavItem = { label: string; href: string; children?: NavChild[] };
+
+export const navItems: NavItem[] = [
+  { label: "Our Story", href: "/about", children: [
+    { label: "About Centium Health", href: "/about" },
+    { label: "Meet the Team", href: "/team" },
+    { label: "Patient Experience", href: "/patient-experience" },
+  ] },
+  { label: "Conditions We Treat", href: "/conditions", children: [
+    { label: "Major Depressive Disorder", href: "/conditions/major-depressive-disorder" },
+    { label: "Generalized Anxiety Disorder", href: "/conditions/generalized-anxiety-disorder" },
+    { label: "OCD", href: "/conditions/ocd" },
+    { label: "PTSD", href: "/conditions/ptsd" },
+    { label: "ADHD", href: "/conditions/adhd" },
+  ] },
+  { label: "Our Services", href: "/services", children: [
+    { label: "Medication Management", href: "/services/medication-management" },
+    { label: "Telehealth Services", href: "/services/telepsychiatry" },
+    { label: "Transcranial Magnetic Stimulation (TMS)", href: "/services/tms" },
+    { label: "Functional Health", href: "/services/functional-health" },
+    { label: "Life Coaching", href: "/services/life-coaching" },
+    { label: "Psychotherapy", href: "/services/psychotherapy" },
+    { label: "Metabolic Psychiatry Program", href: "/services/metabolic-psychiatry" },
+  ] },
+  { label: "Refer a Patient", href: "/refer-a-patient" },
+  { label: "Location", href: "/location" },
+  { label: "Resources", href: "/resources", children: [
+    { label: "Articles & Blog", href: "/blog" },
+    { label: "Treatment FAQs", href: "/services/faq" },
+    { label: "Mental Health Resources", href: "/resources/mental-health" },
+    { label: "Insurance Accepted", href: "/insurance" },
+  ] },
+  { label: "Patient Portal", href: "/patient-portal", children: [
+    { label: "Portal Login", href: "/patient-portal" },
+    { label: "Pay a Bill", href: "/patient-portal#pay" },
+  ] },
 ];
 
 export const cta = { label: "Request a Visit", href: "/contact" };
